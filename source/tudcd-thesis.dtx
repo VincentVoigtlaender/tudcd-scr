@@ -867,6 +867,10 @@
   Mir ist bekannt, dass die Nichteinhaltung dieser Erkl\"arung zum %
   nachtr\"aglichen Entzug des Hochschulabschlusses f\"uhren kann.%
 }
+\tudcd@thesis@german{\taskplaceholdertext}{%
+  Diese Seite nach der Drucklegung bitte durch das Original beziehungsweise %
+  die Kopie der Aufgabenstellung ersetzen!%
+}
 \tudcd@thesis@german{\blockingname}{Sperrvermerk}
 \tudcd@thesis@german{\blockingtext}{%
   Dieses Dokument %
@@ -964,6 +968,10 @@
   intellectual preparation of the present document. %
   I am aware that violations of this declaration may lead to %
   subsequent withdrawal of the academic degree.%
+}
+\tudcd@thesis@english{\taskplaceholdertext}{%
+  After printing, please replace this page with the original / a copy of %
+  the task description!%
 }
 \tudcd@thesis@english{\blockingname}{Restriction note}
 \tudcd@thesis@english{\blockingtext}{%
@@ -1287,6 +1295,52 @@
     \group_end:
     \cs_gset_eq:NN \thanks \use_none:n
   }
+%</body&peri>
+%    \end{macrocode}
+%
+% \begin{codedescribe}[macro,new=0.8.0]{\taskplaceholder}
+% \begin{codesyntax}
+% \tsmacro{\taskplaceholder}[Seitenwechsel]
+% \end{codesyntax}
+% Setzt eine leere Seite mit einem Hinweis in der Dokumentsprache, dass sie nach der Drucklegung
+% durch das Original oder die Kopie der Aufgabenstellung zu ersetzen ist.
+% Der Hinweistext steht in \dmacro{\taskplaceholdertext} und kann mit \dmacro{\renewcaptionname} angepasst werden.
+% Der optionale Parameter bestimmt, wie die Seite begonnen wird:
+% \begin{description}
+%   \item[\dcode{auto}] (Standard) Bei einseitigem Satz wird \dmacro{\clearpage} verwendet,
+%     bei doppelseitigem Satz beginnt die Seite rechts (\dmacro{\cleardoubleoddemptypage}).
+%   \item[\dcode{page}] Immer \dmacro{\clearpage}.
+%   \item[\dcode{odd}] Die Seite beginnt immer rechts (ungerade Seitenzahl).
+%   \item[\dcode{even}] Die Seite beginnt immer links (gerade Seitenzahl).
+% \end{description}
+% Die Seite ist ohne Kopf- und Fußzeile gesetzt, nach ihr beginnt eine neue Seite.
+% Die Zeile ist nach der Drucklegung zu entfernen, sobald die Aufgabenstellung eingefügt oder nicht benötigt wird.
+% \end{codedescribe}
+%    \begin{macrocode}
+%<*body&peri>
+\NewDocumentCommand \taskplaceholder { O{auto} }
+  {
+    \str_case:nnF {#1}
+      {
+        { auto }
+          {
+            \legacy_if:nTF { @twoside }
+              { \cleardoubleoddemptypage }
+              { \clearpage }
+          }
+        { page } { \clearpage }
+        { odd }  { \cleardoubleoddemptypage }
+        { even } { \cleardoubleevenemptypage }
+      }
+      { \msg_error:nnn { tudcd } { thesis/taskplaceholder-opt } {#1} }
+    \thispagestyle{empty}
+    \null \vfill
+    { \centering \normalfont \Large \itshape \taskplaceholdertext \par }
+    \vfill \null
+    \clearpage
+  }
+\msg_new:nnn { tudcd } { thesis/taskplaceholder-opt }
+  { Unknown~option~`#1'~for~\token_to_str:N \taskplaceholder.~Use~auto,~page,~odd~or~even. }
 %</body&peri>
 %    \end{macrocode}
 %

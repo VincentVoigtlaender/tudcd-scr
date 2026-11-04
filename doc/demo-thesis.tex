@@ -1,12 +1,20 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Demonstration der Klasse tudcdthesis
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-% Für den Druck die Option output=print setzen. Dies aktiviert den doppelseitigen
-% Satz mit Bindekorrektur und setzt alle farbigen Elemente schwarz.
+% Laden der Dokumentklasse tudcdthesis
+% Für eine Erklärung der verfügbaren Parameter konsultieren Sie bitte das 
+% Handbuch des tudcdscr Pakets.
 \documentclass[
-  output=digital,
+  output=digital, % output=print für den Druck
   abstract={section,multiple,totoc},
   declaration={chapter,totoc},
 ]{tudcdthesis}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Notwendige Pakete laden
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage[english,ngerman]{babel}
 \usepackage[babel]{microtype}
 \usepackage{amsmath}
@@ -16,13 +24,10 @@
 \usepackage{listings}
 \lstMakeShortInline|
 
-% Organisationseinheiten
-\faculty{Fakultät Kaffeemaschinenbau}
-\institute{Institut für Typographie}
-\chair{Professur für Angewandte Kompilierfehler}
-% \secondlogo{\includegraphics{example-image-a}} % optional: Zweitlogo
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Angaben zur Arbeit
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \thesis{diploma}
 \graduation[Dipl.-Ing.]{Diplomingenieur}
 \title{Über das ordentliche Setzen einer Abschlussarbeit}
@@ -37,15 +42,14 @@
 \professor{Prof. Dr.-Ing. Berta Blocksatz}
 \date{29. Februar 2026}
 
-\begin{document}
-\frontmatter
-\maketitle
 
-\begin{abstract}
-  \blindtext
-  \nextabstract[english,option=nottotoc]
-  \blindtext
-\end{abstract}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Organisationseinheit
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\faculty{Fakultät Kaffeemaschinenbau}
+\institute{Institut für Typographie}
+\chair{Professur für Angewandte Kompilierfehler}
+% \secondlogo{\includegraphics{example-image-a}} % optional: Zweitlogo
 
 % Zum Setzen einer eigenen Selbstständigkeitserklärung den folgenden Block
 % auskommentieren:
@@ -60,16 +64,38 @@
 %   Sperrvermerk einfügen.
 % }
 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Dokument
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\frontmatter % Titelei: römische Seitenzahlen u.ä.
+\maketitle % automatische Erzeugung des Deckblatts
+
+% Platzhalter für die Aufgabenstellung
+\taskplaceholder
+
+% Zusammenfassung:
+\begin{abstract}
+  \blindtext
+  \nextabstract[english,option=nottotoc]
+  \blindtext
+\end{abstract}
+
+% Erklärungen:
+% Sollten eigene Formulierungen für Selbstständigkeitserklärung oder 
+% Sperrvermerk gewünscht sein, sind diese im Abschnitt "Organisationseinheit" 
+% mit \renewcaptionname zu hinterlegen.
 \begin{declarations}
   % Selbstständigkeitserklärung
   \confirmation
-  % Zum Entfernen des Sperrvermerks die folgende Zeile löschen
-  \blocking[company=Heimlich GmbH] 
+  % Zum Einfügen des Sperrvermerks die folgende Zeile einkommentieren
+  % \blocking[company=Heimlich GmbH] 
 \end{declarations}
 
 \tableofcontents
 
-\mainmatter
+\mainmatter % Hauptteil: lateinische Seitenzahlen u.ä.
 \chapter{Einleitung}
 \blindtext
 
