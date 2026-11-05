@@ -60,6 +60,15 @@
 
 \usepackage{hyperref}
 
+% Randnotiz mit eingebetteter Beispieldatei
+\newcommand*{\attachdemo}[1]{%
+  \marginpar{\raggedright\footnotesize
+    Klicken Sie hier um die Datei aus der PDF zu extrahieren.
+    \textattachfile{#1}{\texttt{#1}}}%
+}
+% Erlaubt TeX, Zeilen mit unumbrechbarem Code etwas zu sperren, statt sie überlaufen zu lassen
+\setlength{\emergencystretch}{1.5em}
+
 \author{Yoshi Diepelt}
 \title{TUDCD-Script: Offizielle Klassen und Pakete im Stil der TU Dresden}
 \subject{Handbuch}
@@ -206,7 +215,7 @@ Hier ein Text
 \end{lstlisting}
 zu benutzten.
 
-\textbf{ANMERKUNG:} Die Makros \lstinline|\textcolor|,\lstinline|\mathcolor| und \lstinline|\color| des Pakets \texttt{xcolor}~\cite{ctan-xcolor},
+\textbf{ANMERKUNG:} Die Makros \lstinline|\textcolor|, \lstinline|\mathcolor| und \lstinline|\color| des Pakets \texttt{xcolor}~\cite{ctan-xcolor},
 können bisher nicht mit den Auszeichnungsfarben verwendet werden. Eine Möglichkeit für Metafarben, welche in diesen Befehlen
 verwendet werden kann, wird in Kürze bereitgestellt.
 
@@ -222,10 +231,10 @@ Eine Übersicht über die Kontraste der Farben finden sie unter diesem
 \href{https://contrast-grid.eightshapes.com/?version=1.1.0&background-colors=&foreground-colors=%2300005A%2C%20Dunkelblau%0D%0A%2300008C%2C%20Prim%C3%A4rblau%0D%0A%232F57B2%2C%20Blau%201%0D%0A%237369BE%2C%20Violett%201%0D%0A%23BC1589%2C%20Pink%201%0D%0A%23D20F41%2C%20Rot%201%0D%0A%23C85000%2C%20Orange%201%0D%0A%23FFC700%2C%20Gelb%201%0D%0A%23767A23%2C%20Oliv%201%0D%0A%23007D4B%2C%20Gr%C3%BCn%201%0D%0A%230A777F%2C%20Petrol%201%0D%0A%2397C6FF%2C%20Blau%202%0D%0A%23C8C8FF%2C%20Violett%202%0D%0A%23FFB9FF%2C%20Pink%202%0D%0A%23FFAAA5%2C%20Rot%202%0D%0A%23FFBE78%2C%20Orange%202%0D%0A%23FFE483%2C%20Gelb%202%0D%0A%23D2DC46%2C%20Oliv%202%0D%0A%238CE6AA%2C%20Gr%C3%BCn%202%0D%0A%238CE6D7%2C%20Petrol%202%0D%0A%23000000%2C%20Schwarz%0D%0A%23323F4B%2C%20Grau%20100%0D%0A%23566371%2C%20Grau%2080%0D%0A%237D8894%2C%20Grau%2060%0D%0A%23A5AEB8%2C%20Grau%2040%0D%0A%23D0D5DC%2C%20Grau%2020%0D%0A%23E7E9ED%2C%20Grau%2010%0D%0A%23FFFFFF%2C%20Wei%C3%9F&es-color-form__tile-size=compact&es-color-form__show-contrast=aaa&es-color-form__show-contrast=aa&es-color-form__show-contrast=aa18&es-color-form__show-contrast=dnp}{Link}.
 
 
-\begin{table}[h]
+\begin{table}[ht]
   \centering
-  \label{tab:colorcatalogue}
   \captionabove{Farbenkatalog der TU Dresden}
+  \label{tab:colorcatalogue}
   \begin{tabular}{
     @{}
     p{\tudcdGridColumnwidth}
@@ -235,40 +244,40 @@ Eine Übersicht über die Kontraste der Farben finden sie unter diesem
     p{\tudcdGridColumnwidth}
     @{\hspace{\tudcdGridColumnsep}}
     p{\tudcdGridColumnwidth}@{}}
-    \colorbox{Brilliantblau}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Brilliantblau} \\}} &
-    \colorbox{Blau1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Blau1} \\ }} &
-    \colorbox{Violett1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Violett1} \\}} &
-    \colorbox{Magenta1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Magenta1} \\}} \\
+    \colorbox{Brilliantblau}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Brilliantblau} \\}} &
+    \colorbox{Blau1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Blau1} \\ }} &
+    \colorbox{Violett1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Violett1} \\}} &
+    \colorbox{Magenta1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Magenta1} \\}} \\
     %
-    \colorbox{Dunkelblau}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Dunkelblau} \\ }} &
-    \colorbox{Blau2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Blau2} \\ }} &
-    \colorbox{Violett2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Violett2} \\}} &
-    \colorbox{Magenta2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Magenta2}  \\}} \\[\tudcdGridColumnsep]
+    \colorbox{Dunkelblau}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Dunkelblau} \\ }} &
+    \colorbox{Blau2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Blau2} \\ }} &
+    \colorbox{Violett2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Violett2} \\}} &
+    \colorbox{Magenta2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Magenta2}  \\}} \\[\tudcdGridColumnsep]
     % Platzlassen
-    \colorbox{Rot1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Rot1} \\}} &
-    \colorbox{Orange1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Orange1} \\ }} &
-    \colorbox{Gelb1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Gelb1} \\}} &
-    \colorbox{Oliv1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Oliv1} \\}} \\
+    \colorbox{Rot1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Rot1} \\}} &
+    \colorbox{Orange1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Orange1} \\ }} &
+    \colorbox{Gelb1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Gelb1} \\}} &
+    \colorbox{Oliv1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Oliv1} \\}} \\
     %
-    \colorbox{Rot2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Rot2} \\ }} &
-    \colorbox{Orange2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Orange2} \\ }} &
-    \colorbox{Gelb2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Gelb2} \\}} &
-    \colorbox{Oliv2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Oliv2}  \\}} \\[\tudcdGridColumnsep]
+    \colorbox{Rot2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Rot2} \\ }} &
+    \colorbox{Orange2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Orange2} \\ }} &
+    \colorbox{Gelb2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Gelb2} \\}} &
+    \colorbox{Oliv2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Oliv2}  \\}} \\[\tudcdGridColumnsep]
     % Platzlassen
-    \colorbox{Gruen1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Gruen1} \\}} &
-    \colorbox{Tuerkis1}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Tuerkis1} \\ }} &
-    \colorbox{Schwarz}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Schwarz} \\}} &
-    \colorbox{Grau100}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Grau100} \\}} \\
+    \colorbox{Gruen1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Gruen1} \\}} &
+    \colorbox{Tuerkis1}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Tuerkis1} \\ }} &
+    \colorbox{Schwarz}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Schwarz} \\}} &
+    \colorbox{Grau100}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Grau100} \\}} \\
     %
-    \colorbox{Gruen2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Gruen2} \\ }} &
-    \colorbox{Tuerkis2}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Tuerkis2} \\ }} &
-    \colorbox{Weiss}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Weiss} \\}} &
-    \colorbox{Grau80}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Grau80}  \\}} \\[\tudcdGridColumnsep]
+    \colorbox{Gruen2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Gruen2} \\ }} &
+    \colorbox{Tuerkis2}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Tuerkis2} \\ }} &
+    \colorbox{Weiss}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Weiss} \\}} &
+    \colorbox{Grau80}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Grau80}  \\}} \\[\tudcdGridColumnsep]
 
-    \colorbox{Grau60}{\parbox{\tudcdGridColumnwidth}{\textcolor{Weiss}{Grau60} \\ }} &
-    \colorbox{Grau40}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Grau40} \\ }} &
-    \colorbox{Grau20}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Grau20} \\}} &
-    \colorbox{Grau10}{\parbox{\tudcdGridColumnwidth}{\textcolor{Schwarz}{Grau10}  \\}} \\
+    \colorbox{Grau60}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Weiss}{Grau60} \\ }} &
+    \colorbox{Grau40}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Grau40} \\ }} &
+    \colorbox{Grau20}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Grau20} \\}} &
+    \colorbox{Grau10}{\parbox{\dimexpr\tudcdGridColumnwidth-2\fboxsep}{\textcolor{Schwarz}{Grau10}  \\}} \\
   \end{tabular}
 \end{table}
 
@@ -478,7 +487,7 @@ Seiten bis zum Ende der Umgebung die gewählte Hintergrundfarbe.
 Eine beispielhafte Datei für einen englischen Artikel ist angegeben.
 
 \lstinputlisting[linerange=\%\ Start-\%\ End]{demo-article.tex}
-\marginpar{Klicken Sie hier um die Datei aus der PDF zu extrahieren. \textattachfile{demo-article.tex}{\texttt{demo-article.tex}}}
+\attachdemo{demo-article.tex}
 
 \begin{figure}[hb]
   \centering
@@ -493,8 +502,7 @@ Eine beispielhafte Datei für einen deutschsprachigen Bericht ist hier demonstri
 Dabei wird auf die Gestaltung der Titelseite hingewiesen, welche eine andere Farbe für den Hintergrund einstellt.
 
 \lstinputlisting[linerange=\%\ Start-\%\ End]{demo-report.tex}
-\marginpar{Klicken Sie hier um die Datei aus der PDF zu extrahieren.
-\textattachfile{demo-report.tex}{\texttt{demo-report.tex}}}
+\attachdemo{demo-report.tex}
 
 Um das Broschürenraster mit zwei Spalten zu setzen ist das Paket \texttt{multicol}~\cite{ctan-multicol} notwendig.
 
@@ -521,14 +529,14 @@ Marginalie eingeschaltet ist. Um daher Broschüren zu setzen, ist bei eingeschal
 \chapter{Briefe im Stil der TU Dresden}
 
 Briefe für die Hauspost, sowie interne und externe Kommunikation werden mit der Klasse \lstinline|tudcdlttr|
-umgesetzt. Hierbei wurde die Klasse \texttt{scrlttr}~\cite{ctan-scrlttr2} erweitert und mit den entsprechenden
+umgesetzt. Hierbei wurde die Klasse \texttt{scrlttr2}~\cite{ctan-scrlttr2} erweitert und mit den entsprechenden
 Einstellungen konfiguriert.
 
 Um ein einheitliches Interface der TUDCD-Klassen zu gewährleisten, wird zum Zeitpunkt des Schreibens
 \emph{keine} \texttt{.lco} Datei im Sinne von \cite{ctan-scrlttr2} bereitgestellt, sondern lediglich eine
 Klassendatei.
 
-\section{Erweiterungen von \texttt{ctan-scrlttr2}}
+\section{Erweiterungen von \texttt{scrlttr2}}
 
 Die Einstellungen für zusätzliche Merkmale des Briefes sind mittels der
 folgend angegebenen \KOMAScript-Variablen konfigurierbar.
@@ -583,9 +591,15 @@ genutzt werden.
 
 Ein fertiges Beispiel für einen Brief wird bereitgestellt.
 
-\lstinputlisting[linerange=\%\ Start-\%\ End]{demo-pres.tex}
-\marginpar{Klicken Sie hier um die Datei aus der PDF zu extrahieren.
-\textattachfile{demo-pres.tex}{\texttt{demo-pres.tex}}}
+\lstinputlisting[linerange=\%\ Start-\%\ End]{demo-letter.tex}
+\attachdemo{demo-letter.tex}
+
+\begin{figure}[hb]
+  \centering
+  \setlength\fboxsep{0pt}
+  \fbox{\includegraphics[width=\dimexpr(3\tudcdGridColumnwidth+2\tudcdGridColumnsep)]{demo-letter.pdf}}
+  \caption{Resultat der Beispieldatei}
+\end{figure}
 
 
 \TUDCDsetup{
@@ -654,8 +668,7 @@ Leerzeichen müssen manuell mit \lstinline[showspaces=true]|\ | eingefügt werde
 
 
 \lstinputlisting[linerange=\%\ Start-\%\ End]{demo-pres.tex}
-\marginpar{Klicken Sie hier um die Datei aus der PDF zu extrahieren.
-\textattachfile{demo-pres.tex}{\texttt{demo-pres.tex}}}
+\attachdemo{demo-pres.tex}
 
 
 \begin{figure}[hb]
