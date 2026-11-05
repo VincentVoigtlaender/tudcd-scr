@@ -276,16 +276,6 @@
 %    \end{macrocode}
 % \end{codedescribe}
 %
-% \begin{codedescribe}[env,new=0.5.4]{tudcdheadingpage}
-% \begin{codesyntax}
-% \tsmacro{\begin{tudcdheadingpage}}[Optionen]
-% \ldots
-% \tsmacro{\end{tudcdheadingpage}}{}
-% \end{codesyntax}
-%
-% Die \denv{tudcdheadingpage} Umgebung setzt eine Seite ohne Zweitlogos und ohne QR-Code. Damit soll
-% \end{codedescribe}
-%
 % \begin{codedescribe}[env,new=0.5.3]{tudcdquotepage}
 % \begin{codesyntax}
 % \tsmacro{\begin{tudcdquotepage}}[Seitenfarbe]{}
@@ -302,7 +292,7 @@
   \clearpage%
 \group_begin:
   \IfValueT{#1}{
-    \tudcd@set@pagecolor{#1}%
+    \tl_set:Nn \l_@@_page_color_tl {#1}%
   }%
   \newgeometry{%
     inner=\l_@@_inner_margin_dim,%
@@ -313,9 +303,10 @@
   \thispagestyle{tudcdquotepage}%
   }%
 {%
+  \clearpage%
 \group_end:
 \restoregeometry%
-} % zurüksetzen auf die alte Geometrie
+} % zurücksetzen auf die alte Geometrie
 %    \end{macrocode}
 %
 % \end{codedescribe}

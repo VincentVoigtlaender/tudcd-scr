@@ -452,6 +452,26 @@ In beiden Fällen kann das Setzen der Schlüssel mit
 \end{lstlisting}
 erfolgen.
 
+\section{Zitatseiten}
+
+Für farblich abgehobene Seiten, etwa für ein Zitat oder ein Motto, steht die Umgebung
+\texttt{tudcdquotepage} bereit. Sie beginnt eine neue Seite, setzt diese ohne Marginalie und beendet
+die Seite am Ende der Umgebung wieder.
+
+\begin{lstlisting}
+\begin{tudcdquotepage}[<Farbe>]
+% Inhalte
+\end{tudcdquotepage}
+\end{lstlisting}
+
+Das optionale Argument \lstinline|<Farbe>| legt die Hintergrundfarbe der Seite fest. Es kann jede
+definierte Farbe verwendet werden, insbesondere die Farben aus dem Farbenkatalog des Corporate Designs,
+beispielsweise \lstinline|\begin{tudcdquotepage}[Blau2]|. Ohne optionales Argument bleibt der
+Hintergrund unverändert.
+
+Die Farbe gilt nur innerhalb der Umgebung. Reicht der Inhalt über eine Seite hinaus, erhalten alle
+Seiten bis zum Ende der Umgebung die gewählte Hintergrundfarbe.
+
 \section{Fertige Beispieldokumente}
 
 \subsection{Eine Artikelklasse}

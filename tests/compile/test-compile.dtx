@@ -406,6 +406,39 @@ Text.
 %
 % \end{unittest}
 %
+% \begin{unittest}{dev-version}{Zitatseite mit Seitenfarbe}
+%
+% Dieser Test setzt die Umgebung \denv{tudcdquotepage} mit und ohne optionale Seitenfarbe.
+% Zuvor wurde mit gesetzter Seitenfarbe das nicht mehr definierte Makro \dmacro{\tudcd@set@pagecolor} aufgerufen.
+%    \begin{macrocode}
+%<*ins>
+\generate{\file{\jobname-0010.lvt}{\from{\jobname.dtx}{0010,preamble}}}
+%</ins>
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+%<*ins>
+\ifx\tudcdbatchfilemode\undefined%
+%</ins>
+%<*0010>
+\documentclass{tudcdartcl}
+\begin{document}
+Hallo Welt!
+\begin{tudcdquotepage}[Blau2]
+Zitat auf farbiger Seite.
+\end{tudcdquotepage}
+\begin{tudcdquotepage}
+Zitat ohne Seitenfarbe.
+\end{tudcdquotepage}
+\end{document}
+%</0010>
+%<*ins>
+\fi
+%</ins>
+%    \end{macrocode}
+%
+% \end{unittest}
+%
 %    \begin{macrocode}
 %<*ins>
 \endbatchfile%
