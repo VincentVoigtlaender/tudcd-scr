@@ -1,0 +1,3 @@
+# Bibliography sources live in ../support 
+# (l3build copies them in for its own builds)
+ensure_path('BIBINPUTS', '../support');
