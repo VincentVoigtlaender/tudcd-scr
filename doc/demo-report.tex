@@ -72,7 +72,7 @@ Zur Konstruktion des Shapes wird ein Oktagon konstruiert.
     %
     \foreach \p in {0,1,2,...,7}{
       \fill (origin) +(22.5+\p*45:1) coordinate (oct\p) circle (1pt); %node {$\p$};
-    };
+    }
     \draw (oct0) foreach \p in {1,2,3,4,5,6,7}{
       -- (oct\p)
     } -- cycle;
@@ -126,7 +126,7 @@ sowie an den Seitenhalbierenden Geraden eingezeichnet.
     }
     \foreach \p in {0,1,2,...,7}{
       \fill (origin) +(22.5+\p*45:1) coordinate (oct\p) circle (1pt); %node {$\p$};
-    };
+    }
 
 
   \end{tikzpicture}
@@ -172,7 +172,7 @@ sowie die relevanten Schnittpunkte $M,\, O,\, N,\, P$ der Diagonalen eingezeichn
     }
     \foreach \p in {0,1,2,...,7}{
       \fill (origin) +(22.5+\p*45:1) coordinate (oct\p) circle (1pt); %node {$\p$};
-    };
+    }
     %% Außeres Quadrat
     \coordinate (outerTL) at (oct0-|oct1);
     \coordinate (outerBL) at (oct1|-oct7);
@@ -236,7 +236,7 @@ dargestellt.
     }
     \foreach \p in {0,1,2,...,7}{
       \fill (origin) +(22.5+\p*45:1) coordinate (oct\p) circle (1pt); %node {$\p$};
-    };
+    }
     %% Außeres Quadrat
     \coordinate (outerTL) at (oct0-|oct1);
     \coordinate (outerBL) at (oct1|-oct7);
@@ -286,7 +286,7 @@ zusammen den Shape ergeben.
     %
     \foreach \p in {0,1,2,...,7}{
       \fill (origin) +(22.5+\p*45:1) coordinate (oct\p);% circle (1pt); %node {$\p$};
-    };
+    }
     %\draw (oct0) foreach \p in {1,2,3,4,5,6,7}{
     %    -- (oct\p)
     %} -- cycle;
