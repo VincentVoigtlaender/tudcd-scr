@@ -107,44 +107,14 @@
 % \subsection{Konfiguration der Überschriften einzelner Gliederungsebenen}
 %
 %
-% Für Berichte und Bücher werden die Kapitelseiten so gesetzt, dass der Fließtext auf einer festgelegten Höhe beginnt.
-% Dafür wird das Makro \dmacro{\chapterlinesformat} umdefiniert.
-%
-% Da die absolute Positionierung der Kapitelüberschriften in \KOMAScript nicht vorgesehen ist,
-% wird ein wenig einer Box um den Titel getrickst.
-%
-%    \begin{macrocode}
-%<*body&peri>
-%<*book|report>
-\newlength\tudcd@elements@height%
-\newsavebox\tudcd@elements@chaptertitlebox%
-%% Ebene, Nummer, Text
-\renewcommand{\chapterlinesformat}[3]{%
-\savebox{\tudcd@elements@chaptertitlebox}{\parbox[t][0pt][t]{\linewidth}{\color_ensure_current:\raggedchapter\@hangfrom{#2}{#3}}}%
-\setlength\tudcd@elements@height{\dimexpr(\ht\tudcd@elements@chaptertitlebox+\dp\tudcd@elements@chaptertitlebox)}% Hier ist die komplette Höhe des Titels
-\global\tudcd@elements@height=\tudcd@elements@height%
-\makebox(\linewidth,0pt)[lt]{%
-  \usebox{\tudcd@elements@chaptertitlebox}%
-}%
-}%
-%    \end{macrocode}
-%
-% Anschließend wird für den Abstand zwischen Kapiteltitel und Fließtext mittels \dmacro{RedeclareSectionCommand} festgelegt
-%    \begin{macrocode}
-\RedeclareSectionCommand[
-  beforeskip=0pt,%
-  afterskip=12cm,%
-  afterindent=false,
-]{chapter}
-%</book|report>
-%    \end{macrocode}
-%
+% Für Berichte und Bücher wird das Standardverhalten von \KOMAScript für die Abstände der Kapitelüberschriften verwendet.
 % Anschließend werden die einzelnen Gestaltungselemente durchdefiniert.
 %
 % Gliederungsüberschriften können farbig hervorgehoben werden, daher wird den \dmacro{\setkomafont} Einstellungen
 % \dmacro{\@@_select_highlight_color:} mitgegeben.
 %
 %    \begin{macrocode}
+%<*body&peri>
 %<book|report>\setkomafont{chapter}{\huge\@@_select_highlight_color:\bfseries\sffamily}
 \setkomafont{section}{\LARGE\@@_select_highlight_color:\bfseries\sffamily}
 \setkomafont{subsection}{\Large\@@_select_highlight_color:\bfseries\sffamily}
