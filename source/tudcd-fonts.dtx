@@ -61,8 +61,8 @@
 %
 % \subsection{ Vorbemerkung }
 %
-% Die Hausschrift der TU-Dresden ist \dpkg{noto} im Medium Schriftschnitt,
-% während \textbf{fette Textauszeichnungen} im Semibold Schriftschnitt sind.
+% Die Hausschrift der TU-Dresden ist \dpkg{noto} im Regular Schriftschnitt,
+% während \textbf{fette Textauszeichnungen} und Überschriften im Semibold Schriftschnitt sind.
 % Zusätzlich muss die entsprechende Italics Schriftart, sowie die richtigen Kapitälchen eingestellt werden.
 %
 % Weiterhin sollen die Schrifteinstellungen für sowohl \LaTeX{} als auch \LuaLaTeX{} funktionieren.
@@ -120,10 +120,10 @@
   \PassOptionsToPackage{sfdefault}{notomath}
   \renewcommand*{\familydefault}{\sfdefault}
 }
-% Wählen der Basisschnitte für das Noto Paket.
-% Wegen eines Bugs funktioniert wird das allerdings aktuell durch notomath nochmal überschrieben.
-\PassOptionsToPackage{semibold,medium}{noto-sans}
-\PassOptionsToPackage{semibold,medium}{noto-serif}
+% Wählen des fetten Schriftschnitts (Semibold) für das Noto Paket.
+% Für die Serifenschrift wird dies allerdings aktuell durch notomath nochmal überschrieben, siehe unten.
+\PassOptionsToPackage{semibold}{noto-sans}
+\PassOptionsToPackage{semibold}{noto-serif}
 \RequirePackage{notomath}
 %    \end{macrocode}
 %
@@ -152,7 +152,6 @@
 %
 %    \begin{macrocode}
 \setmonofont{NotoSansMono}[
-  UprightFont=*-Medium,
   BoldFont=*-SemiBold,
   FontFace={ul}{n}{*-Thin},
   FontFace={el}{n}{*-ExtraLight},
@@ -165,8 +164,6 @@
   FontFace = {sb}{n}{*-SemiBold}
 ]
 \defaultfontfeatures{
-  UprightFont=*-Medium,
-  ItalicFont=*-MediumItalic,
   BoldFont=*-SemiBold,
   BoldItalicFont=*-SemiBoldItalic,
   FontFace={ul}{n}{*-Thin},
@@ -188,14 +185,20 @@
 }
 \setmainfont{NotoSerif}
 \setsansfont{NotoSans}
+% noto-sans hat \familydefault bereits fest auf seine eigene Schriftfamilie gesetzt,
+% welcher die obigen FontFace-Einstellungen fehlen. Daher wird hier erneut auf
+% \sfdefault verwiesen, damit z.B. \cdmseries auch im Fließtext funktioniert.
+\bool_if:nF{\l_@@_use_seriffont_bool}{
+  \renewcommand*{\familydefault}{\sfdefault}
+}
 }{ % Hier ist pdfTeX verwendet worden.
-% Leider überschreibt notomath gerade hardcoded die Voreinstellungen.
-% Solange das so ist, muss das hier zusätzlich ausgewählt werden.
-\renewcommand*{\bfdefault}{sb}
-\renewcommand*{\mddefault}{medium}
+% Leider setzt notomath am Ende hardcoded \def\bfseries@rm{b}, wodurch die Option
+% semibold für die Serifenschrift wirkungslos wird. Für Noto Sans und Noto Sans Mono
+% bleibt Semibold erhalten. Solange das so ist, muss es hier erneut gesetzt werden.
+\def\bfseries@rm{sb}
 % Analog zu \setmonofont oben wird auch hier Noto Sans Mono als Schreibmaschinenschrift
 % verwendet, da sonst auf Computer Modern Typewriter zurückgefallen wird.
-\RequirePackage[semibold,medium]{noto-mono}
+\RequirePackage[semibold]{noto-mono}
 }
 %    \end{macrocode}
 %
