@@ -202,6 +202,36 @@
 }
 %    \end{macrocode}
 %
+% Da \doption{useseriffont} auch noch in der Präambel über \dmacro{\TUDCDsetup} gesetzt werden kann,
+% \dpkg{notomath} zu diesem Zeitpunkt aber bereits geladen ist, wird der beim Laden verwendete Wert gespeichert.
+% Weicht der Wert zu Beginn des Dokuments davon ab, werden die Standardschriftfamilie sowie die
+% von der Textschrift abhängigen Mathematikschriften (Buchstaben, Operatoren, \dmacro{\mathit}
+% und \dmacro{\mathbf}) entsprechend den Einstellungen von \dpkg{newtxmath} umgestellt.
+%
+%    \begin{macrocode}
+\bool_new:N\l_@@_seriffont_loaded_bool
+\bool_set_eq:NN\l_@@_seriffont_loaded_bool\l_@@_use_seriffont_bool
+\cs_new_protected:Npn\@@_switch_fonts:nnn #1#2#3 {
+  % #1: Standardfamilie, #2: Textfamilie für die Mathematik, #3: Familie der Mathematikbuchstaben
+  \renewcommand*{\familydefault}{#1}
+  \DeclareSymbolFont{letters}{OML}{#3}{m}{it}
+  \SetSymbolFont{letters}{bold}{OML}{#3}{b}{it}
+  \DeclareFontSubstitution{OML}{#3}{m}{it}
+  \DeclareSymbolFont{operators}{\tx@enc}{#2}{m}{n}
+  \SetSymbolFont{operators}{bold}{\tx@enc}{#2}{\bold@wt}{n}
+  \DeclareMathAlphabet{\mathit}{\tx@enc}{#2}{m}{it}
+  \DeclareMathAlphabet{\mathbf}{\tx@enc}{#2}{\bold@wt}{n}
+  \SetMathAlphabet{\mathit}{bold}{\tx@enc}{#2}{\bold@wt}{it}
+}
+\hook_gput_code:nnn{ begindocument/before }{ tudcd/seriffont }{
+  \bool_if:nT{ \bool_xor_p:nn{\l_@@_use_seriffont_bool}{\l_@@_seriffont_loaded_bool} }{
+    \bool_if:NTF\l_@@_use_seriffont_bool
+      { \@@_switch_fonts:nnn{\rmdefault}{NotoSerif-TLF}{notomi} }
+      { \@@_switch_fonts:nnn{\sfdefault}{NotoSans-TLF}{notosansmi} }
+  }
+}
+%    \end{macrocode}
+%
 % Dabei werden für die Auswahl der einzelnen Schriftschnitte separate Befehle bereitgestellt.
 %
 %    \begin{macrocode}
