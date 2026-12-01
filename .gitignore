@@ -69,3 +69,6 @@ __*
 mypersonaldata.lua
 ## VS Code settings
 .vscode/
+
+## Claude Code local instructions
+CLAUDE.local.md

@@ -338,17 +338,72 @@ einer geringeren Laufweite (die Noto Condensed) zu. Diese wurden jedoch nicht mi
 }
 
 
-\chapter{Dokumente im Stil der TU Dresden}
+\chapter{Artikel und Berichte im Stil der TU Dresden}
 
-Zum Zeitpunkt des Schreibens sind die beiden Hauptklassen
-\texttt{tudcdartcl} und \texttt{tudcdreprt}.
-Diese setzen das Broschürenraster der TU Dresden um.
+Die Verwendung der beiden Klassen \texttt{tudcdartcl} und \texttt{tudcdreprt} 
+gleicht sich strukturell und wird daher in diesem Kapitel gemeinsam beschrieben.
 
 \section{Das Broschürenraster}
 
-Die Klassen setzen das Broschürenraster der TUD um.
+\texttt{tudcdartcl} und \texttt{tudcdreprt} setzen das Broschürenraster der TUD um.
 Da dies in mehreren Varianten angeboten wird, werden in diesem Abschnitt
 die Einstellungsmöglichkeiten dargestellt.
+
+\subsection{Papierformat}
+
+Das Broschürenraster ist für die Papierformate A4 (Standard) und A5 definiert.
+Das Format wird über die globalen Optionen \texttt{a4paper} und \texttt{a5paper}
+bzw.\ \texttt{paper=<Format>} gewählt.
+\begin{lstlisting}
+\documentclass[a5paper]{<Klasse>}
+% Oder
+\documentclass[paper=a5paper]{<Klasse>}
+\end{lstlisting}
+Die Werte für A5 wurden aus dem A4-Raster durch Skalierung ermittelt
+und können sich daher in zukünftigen Versionen noch ändern.
+
+\subsection{Ein- und zweiseitiger Satz}
+
+Mit den globalen Optionen \texttt{oneside} und \texttt{twoside} wird zwischen
+ein- und zweiseitigem Satz umgeschaltet.
+\begin{lstlisting}
+\documentclass[twoside]{<Klasse>}
+% Oder
+\documentclass[oneside]{<Klasse>}
+\end{lstlisting}
+Im zweiseitigen Satz liegt der innere Rand auf ungeraden (rechten) Seiten links
+und auf geraden (linken) Seiten rechts, die Marginalie steht jeweils außen.
+Im einseitigen Satz wird der innere Rand immer links und der äußere Rand immer rechts angewendet,
+die Marginalie steht entsprechend immer rechts.
+Ohne Angabe wird die Voreinstellung der zugrundeliegenden \KOMAScript-Klasse übernommen,
+also einseitiger Satz für \texttt{tudcdartcl} und \texttt{tudcdreprt}
+sowie zweiseitiger Satz für \texttt{tudcdbook}.
+
+\subsection{Ein- und zweispaltiger Satz}
+
+Standardmäßig wird einspaltig gesetzt
+% , der Haupttext belegt also vier Rasterspalten
+.
+Für zweispaltigen Satz wird das Paket \texttt{multicol}~\cite{ctan-multicol} benötigt.
+% Ist es geladen, so wird der Spaltenabstand \lstinline|\columnsep| auf den Spaltenabstand des Rasters gesetzt,
+% sodass jede der beiden Textspalten genau zwei Rasterspalten breit ist
+% (in A4 ohne Marginalie also \qty[output-decimal-marker={,}]{89.5}{\mm},
+% mit Marginalie \qty[output-decimal-marker={,}]{70.4}{\mm}).
+\begin{lstlisting}
+\documentclass{<Klasse>}
+\usepackage{multicol}
+\begin{document}
+\begin{multicols}{2}
+% Inhalte
+\end{multicols}
+\end{document}
+\end{lstlisting}
+
+\textbf{ACHTUNG}: Die Klassenoption \texttt{twocolumn} der zugrunde liegenden 
+\KOMAScript\-Klassen ist nicht an das TUD-Broschürenraster angepasst.
+Ist zusätzlich die Marginalie eingeschaltet, würde diese Option dazu führen, 
+dass auf beiden Seiten des Haupttexts Platz für eine Marginalienspalte reserviert wird, wodurch der Haupttext deutlich schmaler wird.
+Für zweispaltigen Satz ist daher die Verwendung von \texttt{multicol} dringend anzuraten.
 
 \subsection{Einstellung der Marginalie}
 
@@ -363,6 +418,64 @@ wird die globale Option \texttt{usemargin} bereitgestellt.
 \end{lstlisting}
 Dabei ist standardmäßig die Marginalie ausgeschaltet, die alleinige Angabe von \texttt{usemargin}
 stellt diese ein.
+
+Die Seitenränder sind in beiden Varianten identisch (siehe Tabelle~\ref{tab:brochuregrid-margins}).
+Die Marginalienspalte erhält keinen zusätzlichen Rand, sondern wird innerhalb der Ränder
+vom Satzspiegel abgezogen.
+% Ohne Marginalie wird die Breite zwischen den Rändern in vier Rasterspalten geteilt,
+% mit Marginalie in fünf.
+% Der Haupttext erstreckt sich in beiden Fällen über vier Rasterspalten,
+% mit Marginalie belegt die fünfte Rasterspalte die Marginalie
+% (siehe Tabelle~\ref{tab:brochuregrid-columns}).
+% Die Breite einer Rasterspalte und des Spaltenabstands ist in den Längen
+% \lstinline|\tudcdGridColumnwidth| und \lstinline|\tudcdGridColumnsep| verfügbar.
+
+\begin{table}[ht]
+  \centering
+  \sisetup{output-decimal-marker={,}}
+  \captionabove{Seitenränder des Broschürenrasters, jeweils mit und ohne Marginalie}
+  \label{tab:brochuregrid-margins}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+                            & A4                  & A5 \\
+    \midrule
+    oben                    & \qty{15}{\mm}       & \qty{10.6}{\mm} \\
+    unten                   & \qty{23.767}{\mm}   & \qty{18.1}{\mm} \\
+    innen (einseitig: links)  & \qty{15}{\mm}     & \qty{10.6}{\mm} \\
+    außen (einseitig: rechts) & \qty{10}{\mm}     & \qty{7.5}{\mm} \\
+    Spaltenabstand          & \qty{6}{\mm}        & \qty{3.5}{\mm} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \sisetup{output-decimal-marker={,}}
+  \captionabove{Spaltenaufteilung des Broschürenrasters}
+  \label{tab:brochuregrid-columns}
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    & \multicolumn{2}{c}{A4} & \multicolumn{2}{c}{A5} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Marginalie          & ohne              & mit               & ohne              & mit \\
+    \midrule
+    % Rasterspalten       & $4 \times \qty{41.75}{\mm}$ & $5 \times \qty{32.2}{\mm}$ & $4 \times \qty{29.85}{\mm}$ & $5 \times \qty{23.18}{\mm}$ \\
+    Breite Haupttext    & \qty{185}{\mm}    & \qty{146.8}{\mm}  & \qty{129.9}{\mm}  & \qty{103.22}{\mm} \\
+    Breite Marginalie   & ---               & \qty{32.2}{\mm}   & ---               & \qty{23.18}{\mm} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Abschalten des Broschürenrasters}
+
+Soll statt des Broschürenrasters der Satzspiegel von \KOMAScript\ verwendet werden,
+kann das Broschürenraster mit der globalen Option \texttt{pagelayout=koma} abgeschaltet werden.
+\begin{lstlisting}
+\documentclass[pagelayout=koma]{<Klasse>}
+\end{lstlisting}
+In diesem Fall haben \texttt{usemargin} sowie die Anpassung von \texttt{multicol} keine Wirkung,
+und die Längen \lstinline|\tudcdGridColumnwidth| und \lstinline|\tudcdGridColumnsep| sind null.
+Die Optionen \texttt{DIV} und \texttt{BCOR} bleiben weiterhin gesperrt.
 
 \subsection{Einstellungen des Flattersatzes}
 

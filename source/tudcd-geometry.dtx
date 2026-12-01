@@ -189,9 +189,21 @@
   usemargin .bool_set:N = \l_@@_geometry_margin_bool,
   usemargin .default:n = { true },
   usemargin .initial:n = { false },
-  oneside .code:n = { \bool_set_false:N\l_@@_geometry_twoside_bool },
+  oneside .code:n = {
+    \bool_set_false:N\l_@@_geometry_twoside_bool
+    \PassOptionsToClass{twoside=false}
+%<article>{scrartcl}%
+%<report> {scrreprt}%
+%<book|thesis>{scrbook}%
+  },
   oneside .value_forbidden:n = { true },
-  twoside .code:n = { \bool_set_true:N\l_@@_geometry_twoside_bool },
+  twoside .code:n = {
+    \bool_set_true:N\l_@@_geometry_twoside_bool
+    \PassOptionsToClass{twoside=true}
+%<article>{scrartcl}%
+%<report> {scrreprt}%
+%<book|thesis>{scrbook}%
+  },
   twoside .value_forbidden:n = { true },
 %</article|report|book|thesis>
 %</option-geometry&peri>
@@ -334,14 +346,16 @@
 }
 
 \hook_gput_code:nnn{begindocument/before}{setgeometry}{
-  \bool_if:nTF{\l_@@_geometry_margin_bool}{
-    \UseInstance{tudcd/setgeometry}{margintrue}
-  }{
-    \UseInstance{tudcd/setgeometry}{marginfalse}
-  }
-  \IfPackageLoadedT{multicol}{
-    \setlength\columnwidth{\dimexpr(2\l_@@_grid_column_width_dim+\l_@@_grid_column_sep_dim)}
-    \setlength\columnsep{\dimexpr(1\l_@@_grid_column_sep_dim)}
+  \str_if_eq:VnF\l_@@_geometry_instance_name_str{koma}{
+    \bool_if:nTF{\l_@@_geometry_margin_bool}{
+      \UseInstance{tudcd/setgeometry}{margintrue}
+    }{
+      \UseInstance{tudcd/setgeometry}{marginfalse}
+    }
+    \IfPackageLoadedT{multicol}{
+      \setlength\columnwidth{\dimexpr(2\l_@@_grid_column_width_dim+\l_@@_grid_column_sep_dim)}
+      \setlength\columnsep{\dimexpr(1\l_@@_grid_column_sep_dim)}
+    }
   }
 }
 %</header&peri>
