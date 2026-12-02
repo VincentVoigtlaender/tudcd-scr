@@ -5,7 +5,6 @@
     colormodel=rgb
   },
   fontsize=11tudpt,
-  usemargin,
   oneside
 ]{tudcdreprt}
 \usepackage[T1]{fontenc}
@@ -62,11 +61,13 @@
 
 \usepackage{hyperref}
 
-% Randnotiz mit eingebetteter Beispieldatei
+% Hinweis mit eingebetteter Beispieldatei (im Textfluss)
 \newcommand*{\attachdemo}[1]{%
-  \marginpar{\raggedright\footnotesize
-    Klicken Sie hier um die Datei aus der PDF zu extrahieren.
-    \textattachfile{#1}{\texttt{#1}}}%
+  \par\nobreak\vspace{-\smallskipamount}% näher an das Listing rücken
+  {\raggedleft\footnotesize
+    Quellcode mit Doppelklick auf den Dateinamen extrahieren:\
+    \textattachfile{#1}{\texttt{#1}}\par}%
+  \medskip
 }
 % Erlaubt TeX, Zeilen mit unumbrechbarem Code etwas zu sperren, statt sie überlaufen zu lassen
 \setlength{\emergencystretch}{1.5em}
