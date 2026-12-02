@@ -150,7 +150,6 @@
 \str_new:N\l_@@_geometry_instance_name_str
 \bool_new:N\l_@@_geometry_margin_bool
 \bool_set_false:N\l_@@_geometry_margin_bool
-\bool_new:N\l_@@_geometry_twoside_bool
 %</prelim-declaration>
 %    \end{macrocode}
 %
@@ -189,22 +188,6 @@
   usemargin .bool_set:N = \l_@@_geometry_margin_bool,
   usemargin .default:n = { true },
   usemargin .initial:n = { false },
-  oneside .code:n = {
-    \bool_set_false:N\l_@@_geometry_twoside_bool
-    \PassOptionsToClass{twoside=false}
-%<article>{scrartcl}%
-%<report> {scrreprt}%
-%<book|thesis>{scrbook}%
-  },
-  oneside .value_forbidden:n = { true },
-  twoside .code:n = {
-    \bool_set_true:N\l_@@_geometry_twoside_bool
-    \PassOptionsToClass{twoside=true}
-%<article>{scrartcl}%
-%<report> {scrreprt}%
-%<book|thesis>{scrbook}%
-  },
-  twoside .value_forbidden:n = { true },
 %</article|report|book|thesis>
 %</option-geometry&peri>
 %    \end{macrocode}
@@ -278,46 +261,34 @@
   }{
 \msg_error:nnV{ tudcd }{geometry/papersizeerror}\l_@@_geometry_paper_size_str
   }
-  \bool_if:nTF{\l_tmpa_bool}{% use the margin
-    \bool_if:nTF{\l_@@_geometry_twoside_bool}{
-      \geometry{
-        includemp,
-        twoside,
-        paper=\str_use:N\l_@@_geometry_paper_size_str,
-        inner=\dim_use:N\l_@@_inner_margin_dim,
-        outer=\dim_use:N\l_@@_outer_margin_dim,
-        top=\dim_use:N\l_@@_top_margin_dim,
-        bottom=\dim_use:N\l_@@_bottom_margin_dim
-      }
+  % Ein- bzw. zweiseitiger Satz wird von KOMA-Script verwaltet (Option twoside=true/false/semi),
+  % hier wird nur dessen Zustand an geometry weitergegeben.
+  \bool_set_false:N\l_tmpb_bool
+  \legacy_if:nTF{@twoside}{
+    \legacy_if:nTF{@semitwoside}{
+      \bool_set_true:N\l_tmpb_bool
+      \tl_set:Nn\l_tmpa_tl{asymmetric}
     }{
-      \geometry{
-        includemp,
-        paper=\str_use:N\l_@@_geometry_paper_size_str,
-        inner=\dim_use:N\l_@@_inner_margin_dim,
-        outer=\dim_use:N\l_@@_outer_margin_dim,
-        top=\dim_use:N\l_@@_top_margin_dim,
-        bottom=\dim_use:N\l_@@_bottom_margin_dim
-      }
+      \tl_set:Nn\l_tmpa_tl{twoside}
     }
   }{
-    \bool_if:nTF{\l_@@_geometry_twoside_bool}{
-      \geometry{
-        twoside,
-        paper=\str_use:N\l_@@_geometry_paper_size_str,
-        inner=\dim_use:N\l_@@_inner_margin_dim,
-        outer=\dim_use:N\l_@@_outer_margin_dim,
-        top=\dim_use:N\l_@@_top_margin_dim,
-        bottom=\dim_use:N\l_@@_bottom_margin_dim
-      }
-    }{
-      \geometry{
-        paper=\str_use:N\l_@@_geometry_paper_size_str,
-        inner=\dim_use:N\l_@@_inner_margin_dim,
-        outer=\dim_use:N\l_@@_outer_margin_dim,
-        top=\dim_use:N\l_@@_top_margin_dim,
-        bottom=\dim_use:N\l_@@_bottom_margin_dim
-      }
-    }
+    \tl_set:Nn\l_tmpa_tl{twoside=false}
+  }
+  \bool_if:NT\l_tmpa_bool{
+    \tl_put_right:Nn\l_tmpa_tl{,includemp}
+  }
+  \exp_args:Ne\geometry{
+    \l_tmpa_tl,
+    paper=\str_use:N\l_@@_geometry_paper_size_str,
+    inner=\dim_use:N\l_@@_inner_margin_dim,
+    outer=\dim_use:N\l_@@_outer_margin_dim,
+    top=\dim_use:N\l_@@_top_margin_dim,
+    bottom=\dim_use:N\l_@@_bottom_margin_dim
+  }
+  % geometry setzt bei asymmetric \@twosidetrue, wodurch KOMA-Script \if@semitwoside
+  % zurücksetzt. Der Zustand twoside=semi wird daher wiederhergestellt.
+  \bool_if:NT\l_tmpb_bool{
+    \legacy_if_set_true:n{@semitwoside}
   }
 }
 \DeclareTemplateCode{tudcd/setgeometry}{postergrid}{0}

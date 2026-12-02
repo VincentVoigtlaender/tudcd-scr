@@ -364,20 +364,52 @@ und können sich daher in zukünftigen Versionen noch ändern.
 
 \subsection{Ein- und zweiseitiger Satz}
 
-Mit den globalen Optionen \texttt{oneside} und \texttt{twoside} wird zwischen
-ein- und zweiseitigem Satz umgeschaltet.
+Das Umschalten zwischen ein- und zweiseitigem Satz erfolgt wie in \KOMAScript\ über die Option
+\texttt{twoside}, welche die Werte \texttt{true}, \texttt{false} und \texttt{semi} annimmt.
+Die alleinige Angabe von \texttt{twoside} entspricht \texttt{twoside=true},
+die Standardoption \texttt{oneside} entspricht \texttt{twoside=false}.
 \begin{lstlisting}
-\documentclass[twoside]{<Klasse>}
+\documentclass[twoside=<Wert>]{<Klasse>}
 % Oder
+\documentclass[twoside]{<Klasse>}
 \documentclass[oneside]{<Klasse>}
+% Oder in der Präambel
+\KOMAoptions{twoside=<Wert>}
 \end{lstlisting}
-Im zweiseitigen Satz liegt der innere Rand auf ungeraden (rechten) Seiten links
-und auf geraden (linken) Seiten rechts, die Marginalie steht jeweils außen.
-Im einseitigen Satz wird der innere Rand immer links und der äußere Rand immer rechts angewendet,
-die Marginalie steht entsprechend immer rechts.
+Die Werte wirken sich wie folgt auf das Broschürenraster aus:
+\begin{description}
+  \item[\texttt{true}] Zweiseitiger Satz. Der innere Rand liegt auf ungeraden (rechten) Seiten links
+  und auf geraden (linken) Seiten rechts, die Marginalie steht jeweils außen. 
+  \item[\texttt{false}] Einseitiger Satz. Der innere Rand wird immer links und der äußere Rand immer rechts angewendet,
+  die Marginalie steht entsprechend immer rechts.
+  \item[\texttt{semi}] Zweiseitiger Satz mit einseitigen Rändern.
+  Seitenzahlen, Kolumnentitel und Kapitelanfänge verhalten sich wie im zweiseitigen Satz (siehe unten),
+  Ränder und Marginalie werden jedoch wie im einseitigen Satz nicht gespiegelt.
+  Dies eignet sich beispielsweise für Dokumente, welche beidseitig gedruckt, aber überwiegend am Bildschirm gelesen werden,
+  oder deren Marginalie als Notiz- oder Korrekturrand immer auf derselben Seite stehen soll.
+\end{description}
+Neben den Rändern beeinflusst \texttt{twoside} weitere Elemente des Dokuments:
+\begin{description}
+  \item[Seitenzahlen] Im einseitigen Satz steht die Seitenzahl mittig in der Fußzeile.
+  Bei \texttt{twoside=true} und \texttt{twoside=semi} steht sie außen,
+  also auf ungeraden Seiten rechts und auf geraden Seiten links.
+  \item[Kolumnentitel] Beim Seitenstil \texttt{tudcdheadings} stehen die Kolumnentitel
+  im einseitigen Satz mittig in der Kopfzeile, im zweiseitigen Satz außen.
+  Zudem werden im zweiseitigen Satz bei automatischen Kolumnentiteln auf geraden Seiten der Kapiteltitel
+  und auf ungeraden Seiten der Abschnittstitel angezeigt,
+  im einseitigen Satz dagegen nur der Kapiteltitel.
+  \item[Kapitelanfänge] In \texttt{tudcdbook} beginnen Kapitel im zweiseitigen Satz
+  (\texttt{twoside=true} und \texttt{twoside=semi}) immer auf einer ungeraden Seite,
+  gegebenenfalls wird davor eine leere Seite eingefügt.
+  Dieses Verhalten wird durch die \KOMAScript-Option \texttt{open} gesteuert,
+  welche in \texttt{tudcdbook} auf \texttt{right} und in \texttt{tudcdreprt} auf \texttt{any} voreingestellt ist.
+  Im einseitigen Satz beginnen Kapitel immer auf der nächsten Seite.
+\end{description}
 Ohne Angabe wird die Voreinstellung der zugrundeliegenden \KOMAScript-Klasse übernommen,
 also einseitiger Satz für \texttt{tudcdartcl} und \texttt{tudcdreprt}
 sowie zweiseitiger Satz für \texttt{tudcdbook}.
+Das Broschürenraster wird zu Beginn des Dokuments eingestellt,
+ein Umschalten mit \lstinline|\KOMAoptions| nach \lstinline|\begin{document}| wirkt sich daher nicht mehr auf die Ränder aus.
 
 \subsection{Ein- und zweispaltiger Satz}
 
