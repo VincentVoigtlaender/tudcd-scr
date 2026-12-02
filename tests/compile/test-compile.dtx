@@ -439,6 +439,91 @@ Zitat ohne Seitenfarbe.
 %
 % \end{unittest}
 %
+% \begin{unittest}{dev-version}{Zweispaltiger Satz im Broschürenraster mit Marginalie}
+%
+% Dieser Test setzt mit \dcode{twocolumn} und \dcode{usemargin} und prüft selbst,
+% dass Text- und Spaltenbreite sowie Spaltenabstand dem Broschürenraster entsprechen
+% und dass die angepasste Marginalienplatzierung aktiv ist.
+% Bei Abweichungen wird ein Fehler ausgelöst, wodurch sich der Exit-Status ändert.
+%    \begin{macrocode}
+%<*ins>
+\generate{\file{\jobname-0011.lvt}{\from{\jobname.dtx}{0011,preamble}}}
+%</ins>
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+%<*ins>
+\ifx\tudcdbatchfilemode\undefined%
+%</ins>
+%<*0011>
+\documentclass[twocolumn,usemargin,twoside]{tudcdreprt}
+\begin{document}
+\makeatletter
+\ExplSyntaxOn
+\cs_set_protected:Npn \__test_check:nn #1#2
+  {
+    \dim_compare:nNnT { \dim_abs:n { (#1) - (#2) } } > { 0.01pt }
+      { \errmessage{Length~mismatch:~\dim_eval:n{#1}~vs.~\dim_eval:n{#2}} }
+  }
+\__test_check:nn { \textwidth }
+  { 4\tudcdGridColumnwidth + 3\tudcdGridColumnsep }
+\__test_check:nn { \columnwidth }
+  { 2\tudcdGridColumnwidth + \tudcdGridColumnsep }
+\__test_check:nn { \columnsep } { \tudcdGridColumnsep }
+\__test_check:nn { \marginparwidth } { \tudcdGridColumnwidth }
+\cs_if_eq:NNF \@addmarginpar \__tudcd_addmarginpar_twocolumn:
+  { \errmessage{Twocolumn~marginpar~placement~not~active} }
+\ExplSyntaxOff
+\makeatother
+Hallo Welt!\marginpar{Links}
+\newpage
+Hallo Welt!\marginpar{Rechts}
+\end{document}
+%</0011>
+%<*ins>
+\fi
+%</ins>
+%    \end{macrocode}
+%
+% \end{unittest}
+%
+% \begin{unittest}{dev-version}{Zweispaltiger Satz bei fremd verändertem \texttt{\textbackslash @addmarginpar}}
+%
+% Hat ein anderes Paket \dcode{\textbackslash @addmarginpar} verändert, darf die Klasse
+% diese Definition nicht überschreiben, sondern gibt nur eine Warnung aus.
+%    \begin{macrocode}
+%<*ins>
+\generate{\file{\jobname-0012.lvt}{\from{\jobname.dtx}{0012,preamble}}}
+%</ins>
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+%<*ins>
+\ifx\tudcdbatchfilemode\undefined%
+%</ins>
+%<*0012>
+\documentclass[twocolumn,usemargin]{tudcdreprt}
+\makeatletter
+\let\testorigaddmarginpar\@addmarginpar
+\def\@addmarginpar{\testorigaddmarginpar}
+\let\testmodifiedaddmarginpar\@addmarginpar
+\makeatother
+\begin{document}
+\makeatletter
+\ifx\@addmarginpar\testmodifiedaddmarginpar\else
+  \errmessage{Modified \string\@addmarginpar\space was overwritten}
+\fi
+\makeatother
+Hallo Welt!\marginpar{Notiz}
+\end{document}
+%</0012>
+%<*ins>
+\fi
+%</ins>
+%    \end{macrocode}
+%
+% \end{unittest}
+%
 %    \begin{macrocode}
 %<*ins>
 \endbatchfile%

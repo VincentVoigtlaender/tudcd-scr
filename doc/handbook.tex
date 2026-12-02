@@ -419,17 +419,17 @@ für ein- und doppelseitigen Satz.
     {10/10/m, 185/185/c, 15/15/m}
     {15/15/m, 185/185/c, 10/10/m}
   \par\bigskip
-  \BrochureRow{Zweispaltig (\texttt{multicols}), ohne Marginalie}
+  \BrochureRow{Zweispaltig (\texttt{twocolumn}), ohne Marginalie}
     {15/15/m, 89.5/{89,5}/c, 6/6/g, 89.5/{89,5}/c, 10/10/m}
     {10/10/m, 89.5/{89,5}/c, 6/6/g, 89.5/{89,5}/c, 15/15/m}
     {15/15/m, 89.5/{89,5}/c, 6/6/g, 89.5/{89,5}/c, 10/10/m}
   \par\bigskip
-  \BrochureRow{Zweispaltig (\texttt{multicols}), mit Marginalie}
+  \BrochureRow{Zweispaltig (\texttt{twocolumn}), mit Marginalie (\texttt{usemargin})}
     {15/15/m, 70.4/{70,4}/c, 6/6/g, 70.4/{70,4}/c, 6/6/g, 32.2/{32,2}/p, 10/10/m}
     {10/10/m, 32.2/{32,2}/p, 6/6/g, 70.4/{70,4}/c, 6/6/g, 70.4/{70,4}/c, 15/15/m}
     {15/15/m, 70.4/{70,4}/c, 6/6/g, 70.4/{70,4}/c, 6/6/g, 32.2/{32,2}/p, 10/10/m}
   \caption{Broschürenraster im A4-Format, jeweils links einseitig und rechts doppelseitig
-    (linke und rechte Seite). Alle Maße in Millimetern; Haupttext blau, Marginalie grau.}
+    (\texttt{twoside}). Alle Maße in Millimetern; Haupttext blau, Marginalie grau.}
   \label{fig:brochuregrid}
 \end{figure}
 
@@ -501,23 +501,36 @@ ein Umschalten mit \lstinline|\KOMAoptions| nach \lstinline|\begin{document}| wi
 \subsection{Ein- und zweispaltiger Satz}
 
 Standardmäßig wird einspaltig gesetzt.
-Für zweispaltigen Satz wird das Paket \texttt{multicol}~\cite{ctan-multicol} benötigt.
+Für zweispaltigen Satz kann die Klassenoption \texttt{twocolumn} verwendet werden.
+Mit \lstinline|\twocolumn| und \lstinline|\onecolumn| kann innerhalb des Dokuments
+(jeweils mit Seitenumbruch) zwischen ein- und zweispaltigem Satz gewechselt werden.
+
+\begin{lstlisting}
+\documentclass[twocolumn]{<Klasse>}
+\end{lstlisting}
+
+Ist die Marginalie eingeschaltet, wird wie im einspaltigen Satz nur eine Marginalienspalte
+auf der Außenseite reserviert. Marginalien beider Textspalten werden dort gesetzt.
+Da \LaTeX{} Kollisionen von Marginalien nur innerhalb einer Textspalte erkennt,
+können sich Marginalien aus der linken und der rechten Spalte auf gleicher Höhe überlappen.
+Pakete, welche die Platzierung von Marginalien selbst verändern (z.\,B. \texttt{marginfix} oder \texttt{mparhack}),
+haben Vorrang. In diesem Fall wird bei zweispaltigem Satz eine Warnung ausgegeben und die Marginalien
+werden nicht mehr zwingend in die Außenspalte gesetzt.
+
+Soll nur ein Teil einer Seite zweispaltig gesetzt werden, kann alternativ das Paket
+\texttt{multicol}~\cite{ctan-multicol} genutzt werden. Auch hierfür wird der Spaltenabstand automatisch an das Raster angepasst.
 
 \begin{lstlisting}
 \documentclass{<Klasse>}
 \usepackage{multicol}
 \begin{document}
+% Einspaltige Inhalte
 \begin{multicols}{2}
-% Inhalte
+% Zweispaltige Inhalte
 \end{multicols}
+% Einspaltige Inhalte
 \end{document}
 \end{lstlisting}
-
-\textbf{ACHTUNG}: Die Klassenoption \texttt{twocolumn} der zugrunde liegenden 
-\KOMAScript\-Klassen ist nicht an das TUD-Broschürenraster angepasst.
-Ist zusätzlich die Marginalie eingeschaltet, würde diese Option dazu führen, 
-dass auf beiden Seiten des Haupttexts Platz für eine Marginalienspalte reserviert wird, wodurch der Haupttext deutlich schmaler wird.
-Für zweispaltigen Satz ist daher die Verwendung von \texttt{multicol} dringend anzuraten.
 
 \subsection{Einstellung der Marginalie}
 
@@ -540,7 +553,7 @@ kann das Broschürenraster mit der globalen Option \texttt{pagelayout=koma} abge
 \begin{lstlisting}
 \documentclass[pagelayout=koma]{<Klasse>}
 \end{lstlisting}
-In diesem Fall haben \texttt{usemargin} sowie die Anpassung von \texttt{multicol} keine Wirkung,
+In diesem Fall haben \texttt{usemargin} sowie die Anpassung des Spaltenabstands keine Wirkung,
 und die Längen \lstinline|\tudcdGridColumnwidth| und \lstinline|\tudcdGridColumnsep| sind null.
 Die Optionen \texttt{DIV} und \texttt{BCOR} bleiben weiterhin gesperrt.
 
@@ -708,12 +721,6 @@ Dabei wird auf die Gestaltung der Titelseite hingewiesen, welche eine andere Far
 
 \lstinputlisting[linerange=\%\ Start-\%\ End]{demo-report.tex}
 \attachdemo{demo-report.tex}
-
-Um das Broschürenraster mit zwei Spalten zu setzen ist das Paket \texttt{multicol}~\cite{ctan-multicol} notwendig.
-
-\textbf{ACHTUNG}: Die Option \texttt{twocolumn} hat bei Benutzung einen unerwünschten Nebeneffekt, wenn die
-Marginalie eingeschaltet ist. Um daher Broschüren zu setzen, ist bei eingeschalteter Marginalie die Benutzung Pakets
-\texttt{multicol} dringend anzuraten.
 
 \begin{figure}[hb]
   \centering

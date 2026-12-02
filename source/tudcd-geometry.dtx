@@ -69,6 +69,10 @@
 %     \item mit Marginalie
 %   \end{itemize}
 %   sowie \begin{itemize}
+%     \item einspaltig und
+%     \item zweispaltig (Option \dcode{twocolumn}, Spaltenbreite zwei Rasterspalten, Abstand ein Rastersteg)
+%   \end{itemize}
+%   sowie \begin{itemize}
 %     \item im strikten Modus mit Broschürenkopf- und Fußsteg,
 %     \item im laxen Modus mit Platz für etwaige Kolumnentitel
 %   \end{itemize}
@@ -121,6 +125,7 @@
 \dim_new:N\l_@@_bottom_margin_dim
 \dim_new:N\l_@@_inner_margin_dim
 \dim_new:N\l_@@_outer_margin_dim
+\dim_new:N\l_@@_outer_total_dim
 \dim_new:N\l_@@_grid_column_sep_dim
 \dim_new:N\l_@@_grid_column_width_dim
 \dim_new:N\l_@@_logoheight_dim
@@ -206,6 +211,13 @@
 }{
   This~should~not~happen~during~normal~processing,~please~file~an~Issue~at~<https://github.com/tud-cd/tudcd-scr/issues>
 }
+\msg_new:nnnn{ tudcd }{ geometry/addmarginpar-modified }{
+  The~macro~'\token_to_str:N\@addmarginpar'~has~been~modified~by~another~package.~
+  Marginal~notes~in~two-column~mode~may~not~be~placed~in~the~outer~margin~column~of~the~brochure~grid.
+}{
+  The~class~leaves~the~modified~definition~untouched~to~avoid~breaking~the~other~package.~
+  Use~one-column~mode~or~'multicol'~if~the~placement~is~wrong.
+}
 
 \str_if_eq:nVT{koma}\l_@@_geometry_instance_name_str{
   %\typeout{Test}
@@ -274,16 +286,27 @@
   }{
     \tl_set:Nn\l_tmpa_tl{twoside=false}
   }
+  % Die Marginalienspalte wird bei einspaltigem Satz über includemp reserviert.
+  % Bei zweispaltigem Satz würde geometry mit includemp jedoch auf beiden Seiten
+  % Platz für Marginalien reservieren. Daher wird dort stattdessen der Außenrand
+  % um Marginalienbreite und -abstand vergrößert; die Marginalien werden
+  % anschließend durch eine angepasste Version von \@addmarginpar nach außen gesetzt.
+  \dim_set_eq:NN\l_@@_outer_total_dim\l_@@_outer_margin_dim
   \bool_if:NT\l_tmpa_bool{
-    \tl_put_right:Nn\l_tmpa_tl{,includemp}
+    \legacy_if:nTF{@twocolumn}{
+      \dim_add:Nn\l_@@_outer_total_dim{\marginparwidth+\marginparsep}
+    }{
+      \tl_put_right:Nn\l_tmpa_tl{,includemp}
+    }
   }
   \exp_args:Ne\geometry{
     \l_tmpa_tl,
     paper=\str_use:N\l_@@_geometry_paper_size_str,
     inner=\dim_use:N\l_@@_inner_margin_dim,
-    outer=\dim_use:N\l_@@_outer_margin_dim,
+    outer=\dim_use:N\l_@@_outer_total_dim,
     top=\dim_use:N\l_@@_top_margin_dim,
-    bottom=\dim_use:N\l_@@_bottom_margin_dim
+    bottom=\dim_use:N\l_@@_bottom_margin_dim,
+    columnsep=\dim_use:N\l_@@_grid_column_sep_dim
   }
   % geometry setzt bei asymmetric \@twosidetrue, wodurch KOMA-Script \if@semitwoside
   % zurücksetzt. Der Zustand twoside=semi wird daher wiederhergestellt.
@@ -316,17 +339,85 @@
   rounded-values = true
 }
 
+% Bei zweispaltigem Satz setzt der \LaTeX-Kern Marginalien der linken Spalte
+% immer links und Marginalien der rechten Spalte immer rechts.
+% Das Broschürenraster sieht jedoch nur eine Marginalienspalte auf der Außenseite vor.
+% Die folgende Variante von \dcode{\@addmarginpar} (basierend auf latex.ltx, Stand 2026)
+% wählt die Seite daher wie im einspaltigen Satz (\dcode{mparswitch}, \dcode{reversemargin})
+% und verschiebt Marginalien aus der inneren Spalte zusätzlich um
+% \dcode{\columnwidth+\columnsep} in die Außenspalte.
+%
+% Einschränkung: Der Kern setzt \dcode{\@mparbottom} für jede Spalte zurück,
+% daher können sich Marginalien beider Spalten in der gemeinsamen Außenspalte überlappen.
+%
+% Schutzmaßnahme: Die Kerndefinition wird beim Laden der Klasse gesichert.
+% Nur wenn \dcode{\@addmarginpar} zu Dokumentbeginn noch dieser Definition entspricht,
+% wird sie ersetzt. Hat ein anderes Paket (z.B. marginfix, mparhack) das Makro verändert,
+% bleibt dessen Definition erhalten; bei zweispaltigem Satz wird dann gewarnt.
+\cs_new_eq:NN\@@_kernel_addmarginpar:\@addmarginpar
+\cs_new_protected:Npn\@@_addmarginpar_twocolumn:{
+  \@next\@marbox\@currlist{
+    \@cons\@freelist\@marbox
+    \@cons\@freelist\@currbox
+  }\@latexbug
+  \@tempcnta\@ne
+  \if@mparswitch
+    \ifodd\c@page \else \@tempcnta\m@ne \fi
+  \fi
+  \if@reversemargin \@tempcnta -\@tempcnta \fi
+  \ifnum\@tempcnta <\z@ \global\setbox\@marbox\box\@currbox \fi
+  \@tempdima\@mparbottom
+  \advance\@tempdima -\@pageht
+  \advance\@tempdima\ht\@marbox
+  \ifdim\@tempdima >\z@
+    \@latex@warning@no@line{Marginpar~on~page~\thepage\space moved}
+  \else
+    \@tempdima\z@
+  \fi
+  \global\@mparbottom\@pageht
+  \global\advance\@mparbottom\@tempdima
+  \global\advance\@mparbottom\dp\@marbox
+  \global\advance\@mparbottom\marginparpush
+  \advance\@tempdima -\ht\@marbox
+  \global\setbox\@marbox\vbox{\vskip\@tempdima \box\@marbox}
+  \global\ht\@marbox\z@
+  \global\dp\@marbox\z@
+  \kern -\@pagedp
+  \nointerlineskip
+  \hb@xt@\columnwidth{
+    \ifnum\@tempcnta >\z@
+      \if@twocolumn
+        \if@firstcolumn \hskip\columnwidth \hskip\columnsep \fi
+      \fi
+      \hskip\columnwidth \hskip\marginparsep
+    \else
+      \if@twocolumn
+        \if@firstcolumn \else \hskip -\columnwidth \hskip -\columnsep \fi
+      \fi
+      \hskip -\marginparsep \hskip -\marginparwidth
+    \fi
+    \box\@marbox \hss
+  }
+  \nointerlineskip
+  \hbox{\vrule \@height\z@ \@width\z@ \@depth\@pagedp}
+}
+
 \hook_gput_code:nnn{begindocument/before}{setgeometry}{
   \str_if_eq:VnF\l_@@_geometry_instance_name_str{koma}{
     \bool_if:nTF{\l_@@_geometry_margin_bool}{
       \UseInstance{tudcd/setgeometry}{margintrue}
+      \cs_if_eq:NNTF\@addmarginpar\@@_kernel_addmarginpar:{
+        \cs_set_eq:NN\@addmarginpar\@@_addmarginpar_twocolumn:
+      }{
+        \legacy_if:nT{@twocolumn}{
+          \msg_warning:nn{ tudcd }{ geometry/addmarginpar-modified }
+        }
+      }
     }{
       \UseInstance{tudcd/setgeometry}{marginfalse}
     }
-    \IfPackageLoadedT{multicol}{
-      \setlength\columnwidth{\dimexpr(2\l_@@_grid_column_width_dim+\l_@@_grid_column_sep_dim)}
-      \setlength\columnsep{\dimexpr(1\l_@@_grid_column_sep_dim)}
-    }
+    % Der Spaltenabstand (\columnsep) wird im Template über geometry auf den
+    % Rasterabstand gesetzt und gilt damit für twocolumn ebenso wie für multicol.
   }
 }
 %</header&peri>
