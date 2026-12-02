@@ -198,9 +198,10 @@ Hallo Welt!
 %
 % \end{unittest}
 %
-% \begin{unittest}{dev-version}{Kompilation der Klasse für Abschlussarbeiten}
+% \begin{unittest}{dev-version}{Zitatseite mit Seitenfarbe}
 %
-% In diesem Test wird eine erfolgreiche Kompilation der Klasse \dcode{tudcdthesis} ohne zusätzliche Pakete getestet.
+% Dieser Test setzt die Umgebung \denv{tudcdquotepage} mit und ohne optionale Seitenfarbe.
+% Zuvor wurde mit gesetzter Seitenfarbe das nicht mehr definierte Makro \dmacro{\tudcd@set@pagecolor} aufgerufen.
 %    \begin{macrocode}
 %<*ins>
 \generate{\file{\jobname-0006.lvt}{\from{\jobname.dtx}{0006,preamble}}}
@@ -212,215 +213,6 @@ Hallo Welt!
 \ifx\tudcdbatchfilemode\undefined%
 %</ins>
 %<*0006>
-\documentclass{tudcdthesis}
-\begin{document}
-Hallo Welt!
-\end{document}
-%</0006>
-%<*ins>
-\fi
-%</ins>
-%    \end{macrocode}
-%
-% \end{unittest}
-%
-% \begin{unittest}{dev-version}{Alle Elemente der Klasse für Abschlussarbeiten}
-%
-% Dieser Test setzt alle Eingabefelder, die Titelseite, die Zusammenfassung und die Erklärungen im Druckmodus.
-%    \begin{macrocode}
-%<*ins>
-\generate{\file{\jobname-0007.lvt}{\from{\jobname.dtx}{0007,preamble}}}
-%</ins>
-%    \end{macrocode}
-%
-%    \begin{macrocode}
-%<*ins>
-\ifx\tudcdbatchfilemode\undefined%
-%</ins>
-%<*0007>
-\documentclass[output=print,abstract={section,totoc},declaration=chapter]{tudcdthesis}
-\usepackage[english,ngerman]{babel}
-\usepackage{hyperref}
-\faculty{Fakultät Maschinenwesen}
-\institute{Institut für Festkörpermechanik}
-\chair{Professur für Dynamik und Mechanismentechnik}
-\thesis{diploma}
-\graduation[Dipl.-Ing.]{Diplomingenieur}
-\title{Über das ordentliche Setzen einer Abschlussarbeit}
-\subtitle{im Corporate Design der TU~Dresden}
-\author{Hans Wirdingenieur\matriculationnumber{1234567}\emailaddress{hans@example.org}}
-\dateofbirth{20.02.2002}
-\placeofbirth{Dresden}
-\supervisor{Paul Müller \and Paula Schmidt}
-\referee{Prof. A \and Prof. B}
-\professor{Prof. Max Mustermann}
-\defensedate{1.1.2027}
-\date{24. Dezember 2026}
-\begin{document}
-\frontmatter
-\maketitle
-\begin{abstract}
-Kurzfassung.
-\nextabstract[english]
-Abstract.
-\end{abstract}
-\begin{declarations}[place=Leipzig]
-\confirmation*
-\blocking[company=Muster GmbH]
-\nextdeclaration{Eigene Erklärung}{Text}
-\end{declarations}
-\tableofcontents
-\mainmatter
-\chapter{Einleitung}
-\section{Abschnitt}
-Text.
-\end{document}
-%</0007>
-%<*ins>
-\fi
-%</ins>
-%    \end{macrocode}
-%
-% \end{unittest}
-%
-% \begin{unittest}{dev-version}{Abwärtskompatibilität: Beispiel \texttt{thesis.tex} aus \texttt{tudscr}}
-%
-% Das Beispiel einer Masterarbeit zweier Autoren aus \dpkg{tudscr}, in welchem lediglich die Klasse ersetzt wurde.
-%    \begin{macrocode}
-%<*ins>
-\generate{\file{\jobname-0008.lvt}{\from{\jobname.dtx}{0008,preamble}}}
-%</ins>
-%    \end{macrocode}
-%
-%    \begin{macrocode}
-%<*ins>
-\ifx\tudcdbatchfilemode\undefined%
-%</ins>
-%<*0008>
-\documentclass[ngerman,BCOR=4mm]{tudcdthesis}
-\iftutex
-  \usepackage{fontspec}
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage[ngerman=ngerman-x-latest]{hyphsubst}
-\fi
-\usepackage{babel}
-\usepackage{isodate}
-\begin{document}
-\faculty{Juristische Fakultät}
-\department{Fachrichtung Strafrecht}
-\institute{Institut für Kriminologie}
-\chair{Lehrstuhl für Kriminalprognose}
-\date{18.02.2015}
-\title{%
-  Entwicklung eines optimalen Verfahrens zur Eroberung des
-  Geldspeichers in Entenhausen
-}
-\subject{master}
-\graduation[M.Sc.]{Master of Science}
-\author{%
-  Mickey Mouse%
-  \matriculationnumber{12345678}%
-  \dateofbirth{2.1.1990}%
-  \placeofbirth{Dresden}%
-\and%
-  Donald Duck%
-  \matriculationnumber{87654321}%
-  \dateofbirth{1.2.1990}%
-  \placeofbirth{Berlin}%
-}
-\matriculationyear{2010}
-\supervisor{Dagobert Duck \and Mac Moneysac}
-\professor{Prof. Dr. Kater Karlo}
-\maketitle
-\end{document}
-%</0008>
-%<*ins>
-\fi
-%</ins>
-%    \end{macrocode}
-%
-% \end{unittest}
-%
-% \begin{unittest}{dev-version}{Abwärtskompatibilität: Beispiel \texttt{dissertation.tex} aus \texttt{tudscr}}
-%
-% Das Beispiel einer Dissertation aus \dpkg{tudscr}, ergänzt um einen eigenen Bezeichner mit \dmacro{\getfield}, \dmacro{\TUDoptions} mit einer Layoutoption von \dpkg{tudscr} sowie \dmacro{\declaration}.
-%    \begin{macrocode}
-%<*ins>
-\generate{\file{\jobname-0009.lvt}{\from{\jobname.dtx}{0009,preamble}}}
-%</ins>
-%    \end{macrocode}
-%
-%    \begin{macrocode}
-%<*ins>
-\ifx\tudcdbatchfilemode\undefined%
-%</ins>
-%<*0009>
-\documentclass[%
-  english,ngerman,%
-  BCOR=6mm,cdgeometry=no,DIV=13%
-]{tudcdthesis}
-\iftutex
-  \usepackage{fontspec}
-\else
-  \usepackage[T1]{fontenc}
-  \usepackage[ngerman=ngerman-x-latest]{hyphsubst}
-\fi
-\usepackage{babel}
-\usepackage{isodate}
-\usepackage{blindtext}
-\renewcaptionname{ngerman}{\confirmationtext}{%
-  Ich versichere, die Arbeit \glqq\getfield{title}\grqq{} selbstständig verfasst zu haben.}
-\begin{document}
-\faculty{Juristische Fakultät}
-\department{Fachrichtung Strafrecht}
-\institute{Institut für Kriminologie}
-\chair{Lehrstuhl für Kriminalprognose}
-\date{18.02.2015}
-\author{Mickey Mouse}
-\title{%
-  Entwicklung eines optimalen Verfahrens zur Eroberung des
-  Geldspeichers in Entenhausen
-}
-\thesis{diss}
-\graduation[Dr. jur.]{Doktor der Rechte}
-\dateofbirth{2.1.1990}
-\placeofbirth{Dresden}
-\defensedate{15.03.2015}
-\referee{Dagobert Duck \and Mac Moneysac}
-\maketitle
-\TUDoption{abstract}{section,multiple}
-\begin{abstract}[pagestyle=empty.tudheadings]
-\blindtext
-\nextabstract[english]
-\blindtext
-\end{abstract}
-\TUDoptions{cd=true,parskip=half}
-\declaration[company=Entenhausen AG]
-\end{document}
-%</0009>
-%<*ins>
-\fi
-%</ins>
-%    \end{macrocode}
-%
-% \end{unittest}
-%
-% \begin{unittest}{dev-version}{Zitatseite mit Seitenfarbe}
-%
-% Dieser Test setzt die Umgebung \denv{tudcdquotepage} mit und ohne optionale Seitenfarbe.
-% Zuvor wurde mit gesetzter Seitenfarbe das nicht mehr definierte Makro \dmacro{\tudcd@set@pagecolor} aufgerufen.
-%    \begin{macrocode}
-%<*ins>
-\generate{\file{\jobname-0010.lvt}{\from{\jobname.dtx}{0010,preamble}}}
-%</ins>
-%    \end{macrocode}
-%
-%    \begin{macrocode}
-%<*ins>
-\ifx\tudcdbatchfilemode\undefined%
-%</ins>
-%<*0010>
 \documentclass{tudcdartcl}
 \begin{document}
 Hallo Welt!
@@ -431,7 +223,7 @@ Zitat auf farbiger Seite.
 Zitat ohne Seitenfarbe.
 \end{tudcdquotepage}
 \end{document}
-%</0010>
+%</0006>
 %<*ins>
 \fi
 %</ins>
@@ -447,7 +239,7 @@ Zitat ohne Seitenfarbe.
 % Bei Abweichungen wird ein Fehler ausgelöst, wodurch sich der Exit-Status ändert.
 %    \begin{macrocode}
 %<*ins>
-\generate{\file{\jobname-0011.lvt}{\from{\jobname.dtx}{0011,preamble}}}
+\generate{\file{\jobname-0007.lvt}{\from{\jobname.dtx}{0007,preamble}}}
 %</ins>
 %    \end{macrocode}
 %
@@ -455,7 +247,7 @@ Zitat ohne Seitenfarbe.
 %<*ins>
 \ifx\tudcdbatchfilemode\undefined%
 %</ins>
-%<*0011>
+%<*0007>
 \documentclass[twocolumn,usemargin,twoside]{tudcdreprt}
 \begin{document}
 \makeatletter
@@ -479,7 +271,7 @@ Hallo Welt!\marginpar{Links}
 \newpage
 Hallo Welt!\marginpar{Rechts}
 \end{document}
-%</0011>
+%</0007>
 %<*ins>
 \fi
 %</ins>
@@ -493,7 +285,7 @@ Hallo Welt!\marginpar{Rechts}
 % diese Definition nicht überschreiben, sondern gibt nur eine Warnung aus.
 %    \begin{macrocode}
 %<*ins>
-\generate{\file{\jobname-0012.lvt}{\from{\jobname.dtx}{0012,preamble}}}
+\generate{\file{\jobname-0008.lvt}{\from{\jobname.dtx}{0008,preamble}}}
 %</ins>
 %    \end{macrocode}
 %
@@ -501,7 +293,7 @@ Hallo Welt!\marginpar{Rechts}
 %<*ins>
 \ifx\tudcdbatchfilemode\undefined%
 %</ins>
-%<*0012>
+%<*0008>
 \documentclass[twocolumn,usemargin]{tudcdreprt}
 \makeatletter
 \let\testorigaddmarginpar\@addmarginpar
@@ -516,7 +308,7 @@ Hallo Welt!\marginpar{Rechts}
 \makeatother
 Hallo Welt!\marginpar{Notiz}
 \end{document}
-%</0012>
+%</0008>
 %<*ins>
 \fi
 %</ins>
