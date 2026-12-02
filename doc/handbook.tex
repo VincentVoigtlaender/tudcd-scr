@@ -32,6 +32,65 @@
 \DeclareSIQualifier{\adobe}{\text{Adobe}}
 \DeclareSIQualifier{\tud}{\text{TUD}}
 
+\usepackage{tikz}
+% Skizzen des Broschürenrasters: Koordinaten in Millimetern der echten
+% A4-Seite, verkleinert über die x/y-Einheiten des tikzpicture.
+\tikzset{
+  brochure/.style={x=0.21mm, y=0.21mm, font=\tiny},
+  brochure page/.style={draw=black, line width=0.6pt, fill=white},
+  brochure guide/.style={draw=Grau40, line width=0.3pt},
+  brochure text/.style={fill=Blau2!45},
+  brochure marginpar/.style={fill=Grau20},
+  brochure dim/.style={draw=Grau80, line width=0.3pt},
+}
+% #1: x-Versatz der Seite (mm), #2: 1/0, vertikale Bemaßung zeichnen,
+% #3: horizontale Segmente von links nach rechts als <Breite>/<Beschriftung>/<Typ>,
+%     Typ: m = Seitenrand, c = Textspalte, g = Spaltenabstand, p = Marginalie
+\newcommand*\BrochurePage[3]{%
+  \begin{scope}[shift={(#1,0)}]
+    \fill[brochure page] (0,0) rectangle (210,297);
+    \foreach \w/\l/\t [remember=\xe as \xs (initially 0),
+                       evaluate=\xs as \xe using \xs+\w] in {#3} {
+      \if\t c\fill[brochure text] (\xs,23.767) rectangle (\xe,282);\fi
+      \if\t p\fill[brochure marginpar] (\xs,23.767) rectangle (\xe,282);\fi
+      \draw[brochure guide] (\xe,0) -- (\xe,297);
+      \draw[brochure dim] (\xs,312) -- (\xe,312) (\xe,306) -- (\xe,318);
+      \pgfmathparse{\w<25 ? 1 : 0}%
+      \ifnum\pgfmathresult=1
+        \node[rotate=90, anchor=west, inner sep=1pt] at ({(\xs+\xe)/2},318) {\l};
+      \else
+        \node[anchor=south, inner sep=1pt] at ({(\xs+\xe)/2},312) {\l};
+      \fi
+    }
+    \draw[brochure dim] (0,306) -- (0,318);
+    \draw[brochure guide] (0,23.767) -- (210,23.767) (0,282) -- (210,282);
+    \draw[brochure page, fill=none] (0,0) rectangle (210,297);
+    \ifnum#2=1
+      \draw[brochure dim] (-15,0) -- (-15,297);
+      \foreach \y in {0,23.767,282,297}
+        \draw[brochure dim] (-21,\y) -- (-9,\y);
+      \node[anchor=east, inner sep=1pt] at (-21,{23.767/2}) {23,767};
+      \node[anchor=east, inner sep=1pt] at (-21,{(23.767+282)/2}) {258,233};
+      \node[anchor=east, inner sep=1pt] at (-21,{(282+297)/2}) {15};
+    \fi
+  \end{scope}%
+}
+% Eine Zeile: links einseitig, rechts doppelseitig (linke und rechte Seite)
+% #1: Untertitel, #2: Segmente einseitig, #3: linke Seite, #4: rechte Seite
+\newcommand*\BrochureRow[4]{%
+  \begin{subfigure}{\linewidth}
+    \centering
+    \begin{tikzpicture}[brochure, baseline=(current bounding box.south)]
+      \BrochurePage{0}{1}{#2}
+    \end{tikzpicture}\hfill
+    \begin{tikzpicture}[brochure, baseline=(current bounding box.south)]
+      \BrochurePage{0}{1}{#3}
+      \BrochurePage{210}{0}{#4}
+    \end{tikzpicture}
+    \caption{#1}
+  \end{subfigure}%
+}
+
 
 \usepackage{float}
 \usepackage{tabularray}
@@ -350,6 +409,30 @@ gleicht sich strukturell und wird daher in diesem Kapitel gemeinsam beschrieben.
 Da dies in mehreren Varianten angeboten wird, werden in diesem Abschnitt
 die Einstellungsmöglichkeiten dargestellt.
 
+Abbildung~\ref{fig:brochuregrid} veranschaulicht das Raster im A4-Format
+für ein- und doppelseitigen Satz.
+
+\begin{figure}[p]
+  \centering
+  \BrochureRow{Einspaltig, ohne Marginalie}
+    {15/15/m, 185/185/c, 10/10/m}
+    {10/10/m, 185/185/c, 15/15/m}
+    {15/15/m, 185/185/c, 10/10/m}
+  \par\bigskip
+  \BrochureRow{Zweispaltig (\texttt{multicols}), ohne Marginalie}
+    {15/15/m, 89.5/{89,5}/c, 6/6/g, 89.5/{89,5}/c, 10/10/m}
+    {10/10/m, 89.5/{89,5}/c, 6/6/g, 89.5/{89,5}/c, 15/15/m}
+    {15/15/m, 89.5/{89,5}/c, 6/6/g, 89.5/{89,5}/c, 10/10/m}
+  \par\bigskip
+  \BrochureRow{Zweispaltig (\texttt{multicols}), mit Marginalie}
+    {15/15/m, 70.4/{70,4}/c, 6/6/g, 70.4/{70,4}/c, 6/6/g, 32.2/{32,2}/p, 10/10/m}
+    {10/10/m, 32.2/{32,2}/p, 6/6/g, 70.4/{70,4}/c, 6/6/g, 70.4/{70,4}/c, 15/15/m}
+    {15/15/m, 70.4/{70,4}/c, 6/6/g, 70.4/{70,4}/c, 6/6/g, 32.2/{32,2}/p, 10/10/m}
+  \caption{Broschürenraster im A4-Format, jeweils links einseitig und rechts doppelseitig
+    (linke und rechte Seite). Alle Maße in Millimetern; Haupttext blau, Marginalie grau.}
+  \label{fig:brochuregrid}
+\end{figure}
+
 \subsection{Papierformat}
 
 Das Broschürenraster ist für die Papierformate A4 (Standard) und A5 definiert.
@@ -417,14 +500,9 @@ ein Umschalten mit \lstinline|\KOMAoptions| nach \lstinline|\begin{document}| wi
 
 \subsection{Ein- und zweispaltiger Satz}
 
-Standardmäßig wird einspaltig gesetzt
-% , der Haupttext belegt also vier Rasterspalten
-.
+Standardmäßig wird einspaltig gesetzt.
 Für zweispaltigen Satz wird das Paket \texttt{multicol}~\cite{ctan-multicol} benötigt.
-% Ist es geladen, so wird der Spaltenabstand \lstinline|\columnsep| auf den Spaltenabstand des Rasters gesetzt,
-% sodass jede der beiden Textspalten genau zwei Rasterspalten breit ist
-% (in A4 ohne Marginalie also \qty[output-decimal-marker={,}]{89.5}{\mm},
-% mit Marginalie \qty[output-decimal-marker={,}]{70.4}{\mm}).
+
 \begin{lstlisting}
 \documentclass{<Klasse>}
 \usepackage{multicol}
@@ -454,53 +532,6 @@ wird die globale Option \texttt{usemargin} bereitgestellt.
 \end{lstlisting}
 Dabei ist standardmäßig die Marginalie ausgeschaltet, die alleinige Angabe von \texttt{usemargin}
 stellt diese ein.
-
-Die Seitenränder sind in beiden Varianten identisch (siehe Tabelle~\ref{tab:brochuregrid-margins}).
-Die Marginalienspalte erhält keinen zusätzlichen Rand, sondern wird innerhalb der Ränder
-vom Satzspiegel abgezogen.
-% Ohne Marginalie wird die Breite zwischen den Rändern in vier Rasterspalten geteilt,
-% mit Marginalie in fünf.
-% Der Haupttext erstreckt sich in beiden Fällen über vier Rasterspalten,
-% mit Marginalie belegt die fünfte Rasterspalte die Marginalie
-% (siehe Tabelle~\ref{tab:brochuregrid-columns}).
-% Die Breite einer Rasterspalte und des Spaltenabstands ist in den Längen
-% \lstinline|\tudcdGridColumnwidth| und \lstinline|\tudcdGridColumnsep| verfügbar.
-
-\begin{table}[ht]
-  \centering
-  \sisetup{output-decimal-marker={,}}
-  \captionabove{Seitenränder des Broschürenrasters, jeweils mit und ohne Marginalie}
-  \label{tab:brochuregrid-margins}
-  \begin{tabular}{@{}lrr@{}}
-    \toprule
-                            & A4                  & A5 \\
-    \midrule
-    oben                    & \qty{15}{\mm}       & \qty{10.6}{\mm} \\
-    unten                   & \qty{23.767}{\mm}   & \qty{18.1}{\mm} \\
-    innen (einseitig: links)  & \qty{15}{\mm}     & \qty{10.6}{\mm} \\
-    außen (einseitig: rechts) & \qty{10}{\mm}     & \qty{7.5}{\mm} \\
-    Spaltenabstand          & \qty{6}{\mm}        & \qty{3.5}{\mm} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[ht]
-  \centering
-  \sisetup{output-decimal-marker={,}}
-  \captionabove{Spaltenaufteilung des Broschürenrasters}
-  \label{tab:brochuregrid-columns}
-  \begin{tabular}{@{}lrrrr@{}}
-    \toprule
-    & \multicolumn{2}{c}{A4} & \multicolumn{2}{c}{A5} \\
-    \cmidrule(lr){2-3}\cmidrule(l){4-5}
-    Marginalie          & ohne              & mit               & ohne              & mit \\
-    \midrule
-    % Rasterspalten       & $4 \times \qty{41.75}{\mm}$ & $5 \times \qty{32.2}{\mm}$ & $4 \times \qty{29.85}{\mm}$ & $5 \times \qty{23.18}{\mm}$ \\
-    Breite Haupttext    & \qty{185}{\mm}    & \qty{146.8}{\mm}  & \qty{129.9}{\mm}  & \qty{103.22}{\mm} \\
-    Breite Marginalie   & ---               & \qty{32.2}{\mm}   & ---               & \qty{23.18}{\mm} \\
-    \bottomrule
-  \end{tabular}
-\end{table}
 
 \subsection{Abschalten des Broschürenrasters}
 
