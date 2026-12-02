@@ -72,6 +72,7 @@
 %    \begin{macrocode}
 %<*prelim-declaration>
 \bool_new:N\l_@@_elements_ragged_right_bool
+%<report|book|thesis>\str_new:N\l_@@_elements_chapter_skip_str
 %</prelim-declaration>
 %    \end{macrocode}
 %
@@ -87,6 +88,14 @@
   no-flush-left .bool_set_inverse:N = \l_@@_elements_ragged_right_bool,
   no-flush-left .default:n = true,
   no-flush-left .usage:n = preamble,
+%<*report|book|thesis>
+  large-chapter-skip .choices:nn = { true, false, auto }{
+    \str_set_eq:NN\l_@@_elements_chapter_skip_str\l_keys_choice_tl
+  },
+  large-chapter-skip .default:n = true,
+  large-chapter-skip .initial:n = auto,
+  large-chapter-skip .usage:n = preamble,
+%</report|book|thesis>
 %</option-ragged&peri>
 %    \end{macrocode}
 %
@@ -107,14 +116,56 @@
 % \subsection{Konfiguration der Überschriften einzelner Gliederungsebenen}
 %
 %
-% Für Berichte und Bücher wird das Standardverhalten von \KOMAScript für die Abstände der Kapitelüberschriften verwendet.
+% Für Berichte und Bücher können die Kapitelseiten so gesetzt werden, dass der Fließtext auf einer festgelegten Höhe beginnt.
+% Dies wird über die Option \doption{large-chapter-skip} gesteuert:
+% Bei \texttt{true} wird der große Abstand immer, bei \texttt{false} nie gesetzt,
+% bei \texttt{auto} (Standard) nur im zweiseitigen Satz (\texttt{twoside=true} oder \texttt{twoside=semi}).
+% Ist der Abstand deaktiviert, wird das Standardverhalten von \KOMAScript verwendet.
+%
+% Dafür wird das Makro \dmacro{\chapterlinesformat} umdefiniert.
+% Da die absolute Positionierung der Kapitelüberschriften in \KOMAScript nicht vorgesehen ist,
+% wird ein wenig mit einer Box um den Titel getrickst.
+% Anschließend wird der Abstand zwischen Kapiteltitel und Fließtext mittels \dmacro{\RedeclareSectionCommand} festgelegt.
+% Da der ein- bzw. zweiseitige Satz noch in der Präambel geändert werden kann, geschieht dies erst zu Beginn des Dokuments.
+%
+%    \begin{macrocode}
+%<*body&peri>
+%<*book|report|thesis>
+\newlength\tudcd@elements@height%
+\newsavebox\tudcd@elements@chaptertitlebox%
+\cs_new_protected:Nn\@@_elements_set_large_chapter_skip:{
+  %% Ebene, Nummer, Text
+  \renewcommand{\chapterlinesformat}[3]{%
+    \savebox{\tudcd@elements@chaptertitlebox}{\parbox[t][0pt][t]{\linewidth}{\color_ensure_current:\raggedchapter\@hangfrom{##2}{##3}}}%
+    \setlength\tudcd@elements@height{\dimexpr(\ht\tudcd@elements@chaptertitlebox+\dp\tudcd@elements@chaptertitlebox)}% Hier ist die komplette Höhe des Titels
+    \global\tudcd@elements@height=\tudcd@elements@height%
+    \makebox(\linewidth,0pt)[lt]{%
+      \usebox{\tudcd@elements@chaptertitlebox}%
+    }%
+  }%
+  \RedeclareSectionCommand[
+    beforeskip=0pt,%
+    afterskip=12cm,%
+    afterindent=false,
+  ]{chapter}
+}
+\hook_gput_code:nnn{begindocument/before}{tudcd/large-chapter-skip}{
+  \str_case:VnF\l_@@_elements_chapter_skip_str{
+    {true}{\@@_elements_set_large_chapter_skip:}
+    {false}{}
+  }{
+    \legacy_if:nT{@twoside}{\@@_elements_set_large_chapter_skip:}
+  }
+}
+%</book|report|thesis>
+%    \end{macrocode}
+%
 % Anschließend werden die einzelnen Gestaltungselemente durchdefiniert.
 %
 % Gliederungsüberschriften können farbig hervorgehoben werden, daher wird den \dmacro{\setkomafont} Einstellungen
 % \dmacro{\@@_select_highlight_color:} mitgegeben.
 %
 %    \begin{macrocode}
-%<*body&peri>
 %<book|report>\setkomafont{chapter}{\huge\@@_select_highlight_color:\bfseries\sffamily}
 \setkomafont{section}{\LARGE\@@_select_highlight_color:\bfseries\sffamily}
 \setkomafont{subsection}{\Large\@@_select_highlight_color:\bfseries\sffamily}

@@ -404,6 +404,9 @@ Neben den Rändern beeinflusst \texttt{twoside} weitere Elemente des Dokuments:
   Dieses Verhalten wird durch die \KOMAScript-Option \texttt{open} gesteuert,
   welche in \texttt{tudcdbook} auf \texttt{right} und in \texttt{tudcdreprt} auf \texttt{any} voreingestellt ist.
   Im einseitigen Satz beginnen Kapitel immer auf der nächsten Seite.
+  \item[Abstand nach Kapitelüberschriften] In \texttt{tudcdreprt} und \texttt{tudcdbook}
+  wird im zweiseitigen Satz standardmäßig ein großer Abstand nach der Kapitelüberschrift gesetzt,
+  im einseitigen Satz nicht (siehe Option \texttt{large-chapter-skip}).
 \end{description}
 Ohne Angabe wird die Voreinstellung der zugrundeliegenden \KOMAScript-Klasse übernommen,
 also einseitiger Satz für \texttt{tudcdartcl} und \texttt{tudcdreprt}
@@ -509,10 +512,34 @@ In diesem Fall haben \texttt{usemargin} sowie die Anpassung von \texttt{multicol
 und die Längen \lstinline|\tudcdGridColumnwidth| und \lstinline|\tudcdGridColumnsep| sind null.
 Die Optionen \texttt{DIV} und \texttt{BCOR} bleiben weiterhin gesperrt.
 
-\subsection{Einstellungen des Flattersatzes}
+\subsection{Abstand nach Kapitelüberschriften}
 
-Gemäß Corporate Design Leitfaden werden Texte im \emph{linksbündigem Satz}
-gesetzt. Dafür wird die späte Option \texttt{flush-left} bereitgestellt.
+In \texttt{tudcdreprt} und \texttt{tudcdbook} können Kapitelseiten so gesetzt werden,
+dass der Fließtext unabhängig von der Länge des Kapiteltitels auf einer festgelegten Höhe
+im unteren Teil der Seite beginnt.
+Dieser große Abstand nach der Kapitelüberschrift wird mit der späten Option \texttt{large-chapter-skip} gesteuert,
+welche die Werte \texttt{true}, \texttt{false} und \texttt{auto} annimmt.
+\begin{lstlisting}
+\documentclass[large-chapter-skip=<Wert>]{<Klasse>}
+% Oder
+\TUDCDsetup{
+  large-chapter-skip=<Wert>
+}
+\end{lstlisting}
+\begin{description}
+  \item[\texttt{auto}] Der große Abstand wird nur im zweiseitigen Satz
+  (\texttt{twoside=true} oder \texttt{twoside=semi}) gesetzt, im einseitigen Satz nicht.
+  Dies ist die Standardeinstellung.
+  \item[\texttt{true}] Der große Abstand wird immer gesetzt.
+  Die alleinige Angabe von \texttt{large-chapter-skip} entspricht diesem Wert.
+  \item[\texttt{false}] Es werden die Abstände von \KOMAScript\ verwendet,
+  der Fließtext folgt also direkt auf die Kapitelüberschrift.
+\end{description}
+
+\section{Einstellungen des Flattersatzes}
+
+Gemäß Corporate Design Leitfaden werden Texte im Sinne der Bareierfreiheit im 
+\emph{linksbündigem Satz} gesetzt. Dafür wird die späte Option \texttt{flush-left} bereitgestellt.
 Um den linksbündigen Satz auszuschalten wird ebenfalls die späte Option \texttt{no-flush-left}
 bereitgestellt.
 \begin{lstlisting}
@@ -526,9 +553,7 @@ bereitgestellt.
 \begin{document}
 \end{lstlisting}
 
-\section{Schrifteinstellungen}
-
-\subsection{Schriftgrößen}
+\section{Schriftgröße}
 
 Die Schriftgrößen, welche in den Vorlagen des Corporate Designs dargestellt sind, beziehen sich auf eine
 Einheit \unit{\texpt}, welche weder \unit{\texpt\tex}, noch \unit{\texpt\word} oder \unit{\texpt\adobe} entspricht.
