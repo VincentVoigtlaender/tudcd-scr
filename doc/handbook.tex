@@ -95,29 +95,52 @@
 \usepackage{float}
 \usepackage{tabularray}
 \SetTblrInner{expand=\tudcdGridColumnwidth}
-\usepackage{listings}
-\lstset{
-  language={[LaTeX]Tex},
-  basicstyle=\small\ttfamily,
-  % do not use italics for comments (not supported by NotoSansMono):
-  commentstyle=\ttfamily\upshape, 
-  literate=%
-  {Ö}{{\"O}}1
-  {Ä}{{\"A}}1
-  {Ü}{{\"U}}1
-  {ß}{{\ss}}1
-  {ü}{{\"u}}1
-  {ä}{{\"a}}1
-  {ö}{{\"o}}1
-  {~}{{\textasciitilde}}1,
-  numberstyle=\footnotesize,
-  frame=single,
-  breaklines,
-  rulecolor=\SelectTUDCDHighlightColor,
-  backgroundcolor=\SelectTUDCDTertiaryColor
-%  numbers=left,
-}
 
+% LaTeX Quellcode
+\usepackage{listings}
+\lstdefinestyle{latex}{
+  language=[LaTeX]TeX,
+  basicstyle=\ttfamily\small,
+  keywordstyle={},                 % kein Hervorheben einzelner Befehle,
+  texcsstyle={},                   % da listings nicht alle Befehle kennt
+  % Kommentare aufrecht, da NotoSansMono keinen kursiven Schriftschnitt hat
+  commentstyle=\color{Grau80}\ttfamily\upshape,
+  keepspaces=true,
+  upquote=true,
+  showstringspaces=false,
+  % Umlaute u.ä. in Listings (für pdfLaTeX erforderlich)
+  extendedchars=true,
+  literate={ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+           {Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1 {ß}{{\ss}}1
+}
+% abgesetzte Listings: kleiner, grau hinterlegt, mit Innenabstand
+\lstdefinestyle{latexblock}{
+  style=latex,
+  rulecolor=\SelectTUDCDHighlightColor,
+  backgroundcolor=\SelectTUDCDTertiaryColor,
+  frame=single, 
+  xleftmargin=1ex, 
+  xrightmargin=1ex,
+  breaklines=true,
+  columns=fullflexible,            % natürliche Zeichenbreite, keine Lücken
+}
+\lstset{style=latexblock}
+% Inline-Code: dezent hinterlegt, damit er sich von der Noto Sans abhebt.
+% listings ignoriert backgroundcolor bei \lstinline, daher wird der Inline-Code
+% in eine Box gesetzt und diese hinterlegt (die Box ist nicht umbrechbar).
+\lstdefinestyle{latexinline}{style=latex}
+\newcommand*\lstinlineboxend{%
+  {\fboxsep=1pt\colorbox{Grau10}{\box0}}\egroup}
+\makeatletter
+% \lstinline öffnet eine Gruppe, der Hook öffnet zusätzlich die Box;
+% \lstinlineboxend setzt sie nach dem Schließen der Box hinterlegt und schließt die äußere Gruppe.
+\lst@AddToHook{TextStyle}{\setbox0\hbox\bgroup\aftergroup\lstinlineboxend}
+\makeatother
+
+% Zeichen zum Einfügen von Inline-Code definieren
+\lstMakeShortInline[style=latexinline]|
+
+% Verlinkungen
 \usepackage{hyperref}
 
 % Hinweis mit eingebetteter Beispieldatei (im Textfluss)
@@ -167,12 +190,12 @@ Mit der Erneuerung des Corporate Designs der Technischen Universität Dresden wu
 mit in Auftrag gegeben.
 Dabei wurde sich dazu entschieden, die \enquote{inoffiziellen Klassen} von Falk Hanisch~\cite{ctan-tudscr}
 abzulösen und eine neue Paketsammlung zu erstellen.
-Aus Archivierungsgründen bleibt jedoch die Paketsammlung \texttt{tudscr} auf \CTAN{} als solche erhalten,
+Aus Archivierungsgründen bleibt jedoch die Paketsammlung |tudscr| auf \CTAN{} als solche erhalten,
 und daher wurde der Name \textbf{\texttt{tudcdscr}} für die neue Paketsammlung gewählt.
 
 \section{Allgemeine Einstellungen}
 
-Die grundlegenden Einstellungen von Optionen erfolgt über das Makro \lstinline|\TUDCDsetup|,
+Die grundlegenden Einstellungen von Optionen erfolgt über das Makro |\TUDCDsetup|,
 welches die Schlüssel-Wert-Paare der Klassenoptionen entgegennimmt.
 
 \begin{lstlisting}
@@ -183,11 +206,11 @@ welches die Schlüssel-Wert-Paare der Klassenoptionen entgegennimmt.
 
 Die Optionen unterteilen sich dabei in drei Kategorien:
 \begin{enumerate}
-  \item globale Optionen, welche in \lstinline|\documentclass| geladen werden müssen,
-  \item späte Optionen, welche in der Dokumentenpräambel über \lstinline|\TUDCDsetup| geladen werden und
-  \item einfache Optionen, welche zu jeder Zeit im Dokument über \lstinline|\TUDCDsetup| geladen werden können.
+  \item globale Optionen, welche in |\documentclass| geladen werden müssen,
+  \item späte Optionen, welche in der Dokumentenpräambel über |\TUDCDsetup| geladen werden und
+  \item einfache Optionen, welche zu jeder Zeit im Dokument über |\TUDCDsetup| geladen werden können.
 \end{enumerate}
-Einfache und späte Optionen können ebenfalls in \lstinline|\documentclass| eingestellt werden,
+Einfache und späte Optionen können ebenfalls in |\documentclass| eingestellt werden,
 während einfache Optionen auch in der Dokumentenpräambel geladen werden können.
 
 \section{Einstellungen des Logos}
@@ -209,15 +232,15 @@ Diese Merkmale werden über die einfachen Optionen
 eingestellt.
 
 \begin{description}
-  \item[\texttt{logo/language}] besitzt die zulässigen Werte \texttt{de}, \texttt{en} und \texttt{auto}
-  \item[\texttt{logo/color}] besitzt die zulässigen Werte \texttt{white}, \texttt{black} und \texttt{blue}
-  \item[\texttt{logo/model}] besitzt die zulässigen Werte \texttt{cmyk}, \texttt{rgb} und \texttt{auto}
+  \item[\texttt{logo/language}] besitzt die zulässigen Werte |de|, |en| und |auto|
+  \item[\texttt{logo/color}] besitzt die zulässigen Werte |white|, |black| und |blue|
+  \item[\texttt{logo/model}] besitzt die zulässigen Werte |cmyk|, |rgb| und |auto|
 \end{description}
-Bei der Einstellung \texttt{auto} versucht die Klasse zu einem geeigneten Zeitpunkt die Option aus anderen Informationen
+Bei der Einstellung |auto| versucht die Klasse zu einem geeigneten Zeitpunkt die Option aus anderen Informationen
 zu setzen, dies muss jedoch zwischen Versionen nicht unbedingt stabil bleiben.
 Zu bevorzugen sind definitiv die festen Werte.
 
-Die Einstellungen können ebenfalls über \texttt{color} gesetzt werden
+Die Einstellungen können ebenfalls über |color| gesetzt werden
 \begin{lstlisting}
 \TUDCDsetup{
   logo={
@@ -228,7 +251,7 @@ Die Einstellungen können ebenfalls über \texttt{color} gesetzt werden
 }
 \end{lstlisting}
 
-Anschließend kann das Logo mittels \lstinline|\TypesetTUDLogo| mit den Logoeinstellungen gesetzt werden.
+Anschließend kann das Logo mittels |\TypesetTUDLogo| mit den Logoeinstellungen gesetzt werden.
 \begin{lstlisting}
 \TypesetTUDLogo{<Dimension>}
 \end{lstlisting}
@@ -260,7 +283,7 @@ welche jeweils mit
 \end{lstlisting}
 ausgewählt werden können.
 
-\textbf{ACHTUNG:} Die \lstinline|\SelectTUDCD...|-Befehle wählen die Farbe in der momentanen Gruppe aus!
+\textbf{ACHTUNG:} Die |\SelectTUDCD...|-Befehle wählen die Farbe in der momentanen Gruppe aus!
 Um also die Farbauswahl zu begrenzen ist entweder
 \begin{lstlisting}
 {
@@ -277,7 +300,7 @@ Hier ein Text
 \end{lstlisting}
 zu benutzten.
 
-\textbf{ANMERKUNG:} Die Makros \lstinline|\textcolor|, \lstinline|\mathcolor| und \lstinline|\color| des Pakets \texttt{xcolor}~\cite{ctan-xcolor},
+\textbf{ANMERKUNG:} Die Makros |\textcolor|, |\mathcolor| und |\color| des Pakets |xcolor|~\cite{ctan-xcolor},
 können bisher nicht mit den Auszeichnungsfarben verwendet werden. Eine Möglichkeit für Metafarben, welche in diesen Befehlen
 verwendet werden kann, wird in Kürze bereitgestellt.
 
@@ -285,7 +308,7 @@ verwendet werden kann, wird in Kürze bereitgestellt.
 
 Die Farben des Corporate Design werden in Tabelle~\ref{tab:colorcatalogue} dargestellt.
 Dabei wurde die zulässige Schriftfarbe zu einem Hintergrund mit dargestellt.
-Auf den Sekundärfarben (mit dem Namen \texttt{Farbe2})
+Auf den Sekundärfarben (mit dem Namen |Farbe2|)
 darf ebenfalls mit dem Brilliantblau geschrieben werden.
 Dabei sollte beachtet werden, dass die Kontraste mindestens dem Grad AA
 der WCAG 2.2 Norm erfüllen. % TODO: ORDENTLICHE QUELLE HINZUFÜGEN!
@@ -353,7 +376,7 @@ Eine Übersicht über die Kontraste der Farben finden sie unter diesem
 Die Hausschrift der TUD ist die Noto Sans, im Schriftschnitt Regular.
 Überschriften und fette Auszeichnungen werden im Schriftschnitt Semibold gesetzt.
 Da für Fließtexte eine Serifenschrift unter Umständen einen besseren
-Lesefluss ermöglicht, wird die späte Option \texttt{useseriffont} bereitgestellt
+Lesefluss ermöglicht, wird die späte Option |useseriffont| bereitgestellt
 \begin{lstlisting}
 \documentclass{<TUDCD-Klasse>}
 
@@ -400,12 +423,12 @@ einer geringeren Laufweite (die Noto Condensed) zu. Diese wurden jedoch nicht mi
 
 \chapter{Artikel und Berichte im Stil der TU Dresden}
 
-Die Verwendung der beiden Klassen \texttt{tudcdartcl} und \texttt{tudcdreprt} 
+Die Verwendung der beiden Klassen |tudcdartcl| und |tudcdreprt| 
 gleicht sich strukturell und wird daher in diesem Kapitel gemeinsam beschrieben.
 
 \section{Das Broschürenraster}
 
-\texttt{tudcdartcl} und \texttt{tudcdreprt} setzen das Broschürenraster der TUD um.
+|tudcdartcl| und |tudcdreprt| setzen das Broschürenraster der TUD um.
 Da dies in mehreren Varianten angeboten wird, werden in diesem Abschnitt
 die Einstellungsmöglichkeiten dargestellt.
 
@@ -436,8 +459,8 @@ für ein- und doppelseitigen Satz.
 \subsection{Papierformat}
 
 Das Broschürenraster ist für die Papierformate A4 (Standard) und A5 definiert.
-Das Format wird über die globalen Optionen \texttt{a4paper} und \texttt{a5paper}
-bzw.\ \texttt{paper=<Format>} gewählt.
+Das Format wird über die globalen Optionen |a4paper| und |a5paper|
+bzw.\ |paper=<Format>| gewählt.
 \begin{lstlisting}
 \documentclass[a5paper]{<Klasse>}
 % Oder
@@ -449,9 +472,9 @@ und können sich daher in zukünftigen Versionen noch ändern.
 \subsection{Ein- und zweiseitiger Satz}
 
 Das Umschalten zwischen ein- und zweiseitigem Satz erfolgt wie in \KOMAScript\ über die Option
-\texttt{twoside}, welche die Werte \texttt{true}, \texttt{false} und \texttt{semi} annimmt.
-Die alleinige Angabe von \texttt{twoside} entspricht \texttt{twoside=true},
-die Standardoption \texttt{oneside} entspricht \texttt{twoside=false}.
+|twoside|, welche die Werte |true|, |false| und |semi| annimmt.
+Die alleinige Angabe von |twoside| entspricht |twoside=true|,
+die Standardoption |oneside| entspricht |twoside=false|.
 \begin{lstlisting}
 \documentclass[twoside=<Wert>]{<Klasse>}
 % Oder
@@ -472,37 +495,37 @@ Die Werte wirken sich wie folgt auf das Broschürenraster aus:
   Dies eignet sich beispielsweise für Dokumente, welche beidseitig gedruckt, aber überwiegend am Bildschirm gelesen werden,
   oder deren Marginalie als Notiz- oder Korrekturrand immer auf derselben Seite stehen soll.
 \end{description}
-Neben den Rändern beeinflusst \texttt{twoside} weitere Elemente des Dokuments:
+Neben den Rändern beeinflusst |twoside| weitere Elemente des Dokuments:
 \begin{description}
   \item[Seitenzahlen] Im einseitigen Satz steht die Seitenzahl mittig in der Fußzeile.
-  Bei \texttt{twoside=true} und \texttt{twoside=semi} steht sie außen,
+  Bei |twoside=true| und |twoside=semi| steht sie außen,
   also auf ungeraden Seiten rechts und auf geraden Seiten links.
-  \item[Kolumnentitel] Beim Seitenstil \texttt{tudcdheadings} stehen die Kolumnentitel
+  \item[Kolumnentitel] Beim Seitenstil |tudcdheadings| stehen die Kolumnentitel
   im einseitigen Satz mittig in der Kopfzeile, im zweiseitigen Satz außen.
   Zudem werden im zweiseitigen Satz bei automatischen Kolumnentiteln auf geraden Seiten der Kapiteltitel
   und auf ungeraden Seiten der Abschnittstitel angezeigt,
   im einseitigen Satz dagegen nur der Kapiteltitel.
-  \item[Kapitelanfänge] In \texttt{tudcdbook} beginnen Kapitel im zweiseitigen Satz
-  (\texttt{twoside=true} und \texttt{twoside=semi}) immer auf einer ungeraden Seite,
+  \item[Kapitelanfänge] In |tudcdbook| beginnen Kapitel im zweiseitigen Satz
+  (|twoside=true| und |twoside=semi|) immer auf einer ungeraden Seite,
   gegebenenfalls wird davor eine leere Seite eingefügt.
-  Dieses Verhalten wird durch die \KOMAScript-Option \texttt{open} gesteuert,
-  welche in \texttt{tudcdbook} auf \texttt{right} und in \texttt{tudcdreprt} auf \texttt{any} voreingestellt ist.
+  Dieses Verhalten wird durch die \KOMAScript-Option |open| gesteuert,
+  welche in |tudcdbook| auf |right| und in |tudcdreprt| auf |any| voreingestellt ist.
   Im einseitigen Satz beginnen Kapitel immer auf der nächsten Seite.
-  \item[Abstand nach Kapitelüberschriften] In \texttt{tudcdreprt} und \texttt{tudcdbook}
+  \item[Abstand nach Kapitelüberschriften] In |tudcdreprt| und |tudcdbook|
   wird im zweiseitigen Satz standardmäßig ein großer Abstand nach der Kapitelüberschrift gesetzt,
-  im einseitigen Satz nicht (siehe Option \texttt{large-chapter-skip}).
+  im einseitigen Satz nicht (siehe Option |large-chapter-skip|).
 \end{description}
 Ohne Angabe wird die Voreinstellung der zugrundeliegenden \KOMAScript-Klasse übernommen,
-also einseitiger Satz für \texttt{tudcdartcl} und \texttt{tudcdreprt}
-sowie zweiseitiger Satz für \texttt{tudcdbook}.
+also einseitiger Satz für |tudcdartcl| und |tudcdreprt|
+sowie zweiseitiger Satz für |tudcdbook|.
 Das Broschürenraster wird zu Beginn des Dokuments eingestellt,
-ein Umschalten mit \lstinline|\KOMAoptions| nach \lstinline|\begin{document}| wirkt sich daher nicht mehr auf die Ränder aus.
+ein Umschalten mit |\KOMAoptions| nach |\begin{document}| wirkt sich daher nicht mehr auf die Ränder aus.
 
 \subsection{Ein- und zweispaltiger Satz}
 
 Standardmäßig wird einspaltig gesetzt.
-Für zweispaltigen Satz kann die Klassenoption \texttt{twocolumn} verwendet werden.
-Mit \lstinline|\twocolumn| und \lstinline|\onecolumn| kann innerhalb des Dokuments
+Für zweispaltigen Satz kann die Klassenoption |twocolumn| verwendet werden.
+Mit |\twocolumn| und |\onecolumn| kann innerhalb des Dokuments
 (jeweils mit Seitenumbruch) zwischen ein- und zweispaltigem Satz gewechselt werden.
 
 \begin{lstlisting}
@@ -513,12 +536,12 @@ Ist die Marginalie eingeschaltet, wird wie im einspaltigen Satz nur eine Margina
 auf der Außenseite reserviert. Marginalien beider Textspalten werden dort gesetzt.
 Da \LaTeX{} Kollisionen von Marginalien nur innerhalb einer Textspalte erkennt,
 können sich Marginalien aus der linken und der rechten Spalte auf gleicher Höhe überlappen.
-Pakete, welche die Platzierung von Marginalien selbst verändern (z.\,B. \texttt{marginfix} oder \texttt{mparhack}),
+Pakete, welche die Platzierung von Marginalien selbst verändern (z.\,B. |marginfix| oder |mparhack|),
 haben Vorrang. In diesem Fall wird bei zweispaltigem Satz eine Warnung ausgegeben und die Marginalien
 werden nicht mehr zwingend in die Außenspalte gesetzt.
 
 Soll nur ein Teil einer Seite zweispaltig gesetzt werden, kann alternativ das Paket
-\texttt{multicol}~\cite{ctan-multicol} genutzt werden. Auch hierfür wird der Spaltenabstand automatisch an das Raster angepasst.
+|multicol|~\cite{ctan-multicol} genutzt werden. Auch hierfür wird der Spaltenabstand automatisch an das Raster angepasst.
 
 \begin{lstlisting}
 \documentclass{<Klasse>}
@@ -537,33 +560,33 @@ Soll nur ein Teil einer Seite zweispaltig gesetzt werden, kann alternativ das Pa
 Das Broschürenraster kommt in zwei Varianten, einmal mit Marginalienspalte,
 einmal ohne Marginalienspalte.
 Um zwischen diesen Möglichenkeiten umzuschalten
-wird die globale Option \texttt{usemargin} bereitgestellt.
+wird die globale Option |usemargin| bereitgestellt.
 \begin{lstlisting}
 \documentclass[usemargin]{<Klasse>}
 % Oder
 \documentclass[usemargin=<Wahrheitswert>]{<Klasse>}
 \end{lstlisting}
-Dabei ist standardmäßig die Marginalie ausgeschaltet, die alleinige Angabe von \texttt{usemargin}
+Dabei ist standardmäßig die Marginalie ausgeschaltet, die alleinige Angabe von |usemargin|
 stellt diese ein.
 
 \subsection{Abschalten des Broschürenrasters}
 
 Soll statt des Broschürenrasters der Satzspiegel von \KOMAScript\ verwendet werden,
-kann das Broschürenraster mit der globalen Option \texttt{pagelayout=koma} abgeschaltet werden.
+kann das Broschürenraster mit der globalen Option |pagelayout=koma| abgeschaltet werden.
 \begin{lstlisting}
 \documentclass[pagelayout=koma]{<Klasse>}
 \end{lstlisting}
-In diesem Fall haben \texttt{usemargin} sowie die Anpassung des Spaltenabstands keine Wirkung,
-und die Längen \lstinline|\tudcdGridColumnwidth| und \lstinline|\tudcdGridColumnsep| sind null.
-Die Optionen \texttt{DIV} und \texttt{BCOR} bleiben weiterhin gesperrt.
+In diesem Fall haben |usemargin| sowie die Anpassung des Spaltenabstands keine Wirkung,
+und die Längen |\tudcdGridColumnwidth| und |\tudcdGridColumnsep| sind null.
+Die Optionen |DIV| und |BCOR| bleiben weiterhin gesperrt.
 
 \subsection{Abstand nach Kapitelüberschriften}
 
-In \texttt{tudcdreprt} und \texttt{tudcdbook} können Kapitelseiten so gesetzt werden,
+In |tudcdreprt| und |tudcdbook| können Kapitelseiten so gesetzt werden,
 dass der Fließtext unabhängig von der Länge des Kapiteltitels auf einer festgelegten Höhe
 im unteren Teil der Seite beginnt.
-Dieser große Abstand nach der Kapitelüberschrift wird mit der späten Option \texttt{large-chapter-skip} gesteuert,
-welche die Werte \texttt{true}, \texttt{false} und \texttt{auto} annimmt.
+Dieser große Abstand nach der Kapitelüberschrift wird mit der späten Option |large-chapter-skip| gesteuert,
+welche die Werte |true|, |false| und |auto| annimmt.
 \begin{lstlisting}
 \documentclass[large-chapter-skip=<Wert>]{<Klasse>}
 % Oder
@@ -573,10 +596,10 @@ welche die Werte \texttt{true}, \texttt{false} und \texttt{auto} annimmt.
 \end{lstlisting}
 \begin{description}
   \item[\texttt{auto}] Der große Abstand wird nur im zweiseitigen Satz
-  (\texttt{twoside=true} oder \texttt{twoside=semi}) gesetzt, im einseitigen Satz nicht.
+  (|twoside=true| oder |twoside=semi|) gesetzt, im einseitigen Satz nicht.
   Dies ist die Standardeinstellung.
   \item[\texttt{true}] Der große Abstand wird immer gesetzt.
-  Die alleinige Angabe von \texttt{large-chapter-skip} entspricht diesem Wert.
+  Die alleinige Angabe von |large-chapter-skip| entspricht diesem Wert.
   \item[\texttt{false}] Es werden die Abstände von \KOMAScript\ verwendet,
   der Fließtext folgt also direkt auf die Kapitelüberschrift.
 \end{description}
@@ -584,8 +607,8 @@ welche die Werte \texttt{true}, \texttt{false} und \texttt{auto} annimmt.
 \section{Einstellungen des Flattersatzes}
 
 Gemäß Corporate Design Leitfaden werden Texte im Sinne der Bareierfreiheit im 
-\emph{linksbündigem Satz} gesetzt. Dafür wird die späte Option \texttt{flush-left} bereitgestellt.
-Um den linksbündigen Satz auszuschalten wird ebenfalls die späte Option \texttt{no-flush-left}
+\emph{linksbündigem Satz} gesetzt. Dafür wird die späte Option |flush-left| bereitgestellt.
+Um den linksbündigen Satz auszuschalten wird ebenfalls die späte Option |no-flush-left|
 bereitgestellt.
 \begin{lstlisting}
 \documentclass{<Klasse>}
@@ -602,29 +625,29 @@ bereitgestellt.
 
 Die Schriftgrößen, welche in den Vorlagen des Corporate Designs dargestellt sind, beziehen sich auf eine
 Einheit \unit{\texpt}, welche weder \unit{\texpt\tex}, noch \unit{\texpt\word} oder \unit{\texpt\adobe} entspricht.
-Daher wurde für diese Klasse die Länge \lstinline|\tudpt| definiert, welche empirisch auf \qty{73015}{\texsp} festgelegt wurde.
+Daher wurde für diese Klasse die Länge |\tudpt| definiert, welche empirisch auf \qty{73015}{\texsp} festgelegt wurde.
 
-Zur Einstellung der Schriftgröße wird die globale Option \texttt{fontsize}
+Zur Einstellung der Schriftgröße wird die globale Option |fontsize|
 angeboten.
 \begin{lstlisting}
 \documentclass[fontsize=<Größe>]{<TUDCD-Klasse>}
 \end{lstlisting}
 Diese erlaubt folgende Werte \begin{description}
   \item[\texttt{brochure}] Hiermit wird die Schriftgröße des Haupttexts auf \qty{9}{\texpt\tud} gesetzt,
-  und alle weiteren Schriftgrößenbefehle wie \lstinline|\Large|,\lstinline|\small|,\lstinline|\footnotesize| auf
+  und alle weiteren Schriftgrößenbefehle wie |\Large|, |\small|, |\footnotesize| auf
   Werte gesetzt, welche dem Broschürenraster entnommen worden sind.
   Dies ist die Standardeinstellung.
   \item[$x$\texttt{tudpt}] Hiermit wird die Schriftgröße auf $x$~\unit{\texpt\tud} gesetzt, und wird intern an
-  die \KOMAScript\  Option \texttt{fontsize} durchgereicht.
+  die \KOMAScript\  Option |fontsize| durchgereicht.
   In der Protokolldatei erscheint eine Information, welche Größe in \unit{\texpt\tex} an \KOMAScript\ durchgereicht wurde.
   \item[Sonst] Alle Werte welche nicht durch die oberen Einstellungen verarbeitet wurden, werden direkt an
-  die \KOMAScript\  Option \texttt{fontsize} durchgereicht.
+  die \KOMAScript\  Option |fontsize| durchgereicht.
 \end{description}
 
 \section{Titelseiten}
 
-Zum Zeitpunkt des Schreibens wird für die Konfiguration der Titelseite in \texttt{tudcdreprt},
-die Umgebung \texttt{tudcdtitlepage} definiert.
+Zum Zeitpunkt des Schreibens wird für die Konfiguration der Titelseite in |tudcdreprt|,
+die Umgebung |tudcdtitlepage| definiert.
 
 \begin{lstlisting}
 \begin{tudcdtitlepage}
@@ -632,7 +655,7 @@ die Umgebung \texttt{tudcdtitlepage} definiert.
 \end{tudcdtitlepage}
 \end{lstlisting}
 
-Die \lstinline|<Optionen>| stellen hierbei eine Kombination aus den allgemeinen einfachen Optionen für das Einstellen des Logos,
+Die |<Optionen>| stellen hierbei eine Kombination aus den allgemeinen einfachen Optionen für das Einstellen des Logos,
 sowie zur Einstellung der Farben dar
 \begin{lstlisting}
 \TUDCDsetup{
@@ -644,8 +667,8 @@ sowie zur Einstellung der Farben dar
   titlepage/logo-color=<white|black|blue>
 }
 \end{lstlisting}
-Sollten die Optionen mittels \lstinline|\TUDCDsetup| gesetzt worden sein,
-gelten diese ab diesem Zeitpunkt für alle nachfolgenden Umgebungen \texttt{tudcdtitlepage}
+Sollten die Optionen mittels |\TUDCDsetup| gesetzt worden sein,
+gelten diese ab diesem Zeitpunkt für alle nachfolgenden Umgebungen |tudcdtitlepage|
 
 Diese können jedoch lokal überschrieben werden, indem im optionalen Argument der Umgebung
 die Schlüssel neu gesetzt werden.
@@ -681,7 +704,7 @@ erfolgen.
 \section{Zitatseiten}
 
 Für farblich abgehobene Seiten, etwa für ein Zitat oder ein Motto, steht die Umgebung
-\texttt{tudcdquotepage} bereit. Sie beginnt eine neue Seite, setzt diese ohne Marginalie und beendet
+|tudcdquotepage| bereit. Sie beginnt eine neue Seite, setzt diese ohne Marginalie und beendet
 die Seite am Ende der Umgebung wieder.
 
 \begin{lstlisting}
@@ -690,9 +713,9 @@ die Seite am Ende der Umgebung wieder.
 \end{tudcdquotepage}
 \end{lstlisting}
 
-Das optionale Argument \lstinline|<Farbe>| legt die Hintergrundfarbe der Seite fest. Es kann jede
+Das optionale Argument |<Farbe>| legt die Hintergrundfarbe der Seite fest. Es kann jede
 definierte Farbe verwendet werden, insbesondere die Farben aus dem Farbenkatalog des Corporate Designs,
-beispielsweise \lstinline|\begin{tudcdquotepage}[Blau2]|. Ohne optionales Argument bleibt der
+beispielsweise |\begin{tudcdquotepage}[Blau2]|. Ohne optionales Argument bleibt der
 Hintergrund unverändert.
 
 Die Farbe gilt nur innerhalb der Umgebung. Reicht der Inhalt über eine Seite hinaus, erhalten alle
@@ -740,12 +763,12 @@ Dabei wird auf die Gestaltung der Titelseite hingewiesen, welche eine andere Far
 
 \chapter{Briefe im Stil der TU Dresden}
 
-Briefe für die Hauspost, sowie interne und externe Kommunikation werden mit der Klasse \lstinline|tudcdlttr|
-umgesetzt. Hierbei wurde die Klasse \texttt{scrlttr2}~\cite{ctan-scrlttr2} erweitert und mit den entsprechenden
+Briefe für die Hauspost, sowie interne und externe Kommunikation werden mit der Klasse |tudcdlttr|
+umgesetzt. Hierbei wurde die Klasse |scrlttr2|~\cite{ctan-scrlttr2} erweitert und mit den entsprechenden
 Einstellungen konfiguriert.
 
 Um ein einheitliches Interface der TUDCD-Klassen zu gewährleisten, wird zum Zeitpunkt des Schreibens
-\emph{keine} \texttt{.lco} Datei im Sinne von \cite{ctan-scrlttr2} bereitgestellt, sondern lediglich eine
+\emph{keine} |.lco| Datei im Sinne von \cite{ctan-scrlttr2} bereitgestellt, sondern lediglich eine
 Klassendatei.
 
 \section{Erweiterungen von \texttt{scrlttr2}}
@@ -759,40 +782,40 @@ folgend angegebenen \KOMAScript-Variablen konfigurierbar.
     \toprule
  \KOMAScript-Variable & Beschreibung \\
     \midrule
- \texttt{tudprincipalline} & Schriftzug für \emph{Die Rektorin} \\
- \texttt{tudpostaladdress} & Postaddresse der TU Dresden \\
- \texttt{tudtaxid} & Steueridentifikationsnummer \\
- \texttt{tudturnovertaxid} & Umsatzsteuernummer \\
- \texttt{backaddress} & Rücksendeadresse \\
- \texttt{toname} & Addressat \\
- \texttt{toaddress} & Adresse des Addressaten \\
- \texttt{fromentity} & Struktureinheit \\
- \texttt{fromlogo} & Zweitlogo der Struktureinheit \\
- \texttt{fromname} & Name der Person \\
- \texttt{fromposition} & Position der Person \\
- \texttt{fromphone} & Telefonnummer \\
- \texttt{fromfax} & Faxnummer \\
- \texttt{fromemail} & Email-Addressen \\
- \texttt{fromurl} & Website \\
- \texttt{fromaddress} & Besuchsaddresse \\
- \texttt{frombank} & Bankverbindung \\
- \texttt{frombic} & Bank Identifier Code \\
- \texttt{yourref} & Aktenzeichen \\
- \texttt{date} & Datum \\
+ |tudprincipalline| & Schriftzug für \emph{Die Rektorin} \\
+ |tudpostaladdress| & Postaddresse der TU Dresden \\
+ |tudtaxid| & Steueridentifikationsnummer \\
+ |tudturnovertaxid| & Umsatzsteuernummer \\
+ |backaddress| & Rücksendeadresse \\
+ |toname| & Addressat \\
+ |toaddress| & Adresse des Addressaten \\
+ |fromentity| & Struktureinheit \\
+ |fromlogo| & Zweitlogo der Struktureinheit \\
+ |fromname| & Name der Person \\
+ |fromposition| & Position der Person \\
+ |fromphone| & Telefonnummer \\
+ |fromfax| & Faxnummer \\
+ |fromemail| & Email-Addressen \\
+ |fromurl| & Website \\
+ |fromaddress| & Besuchsaddresse \\
+ |frombank| & Bankverbindung \\
+ |frombic| & Bank Identifier Code \\
+ |yourref| & Aktenzeichen \\
+ |date| & Datum \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Alle angegebenen Informationen können mittels \lstinline|\setkomavar| auf entsprechende Werte gesetzt werden.
+Alle angegebenen Informationen können mittels |\setkomavar| auf entsprechende Werte gesetzt werden.
 
 Fast alle Informationen werden in der \emph{Absenderergänzung} gesetzt und werden mittels der \KOMAScript-Variablen
-\lstinline|toplocation| und \lstinline|bottomlocation| gesetzt. Sollte die Anordnung nicht dem Zweck entsprechen, dann können
+|toplocation| und |bottomlocation| gesetzt. Sollte die Anordnung nicht dem Zweck entsprechen, dann können
 diese Informationen angepasst werden.
 
 \section{Setzen von Zweitlogos}
 
 Zweitlogos haben die Vorgabe maximal $2/3$ des TUD Logos einzunehmen. Um diese Größenskalierung zu automatisieren,
-wird der Befehle \lstinline|TypesetSecondLogo| bereitgestellt, welcher den Inhalt automatisch auf die zulässige Größe verkleinert.
+wird der Befehle |TypesetSecondLogo| bereitgestellt, welcher den Inhalt automatisch auf die zulässige Größe verkleinert.
 Um beispielsweise ein Zweitlogo zentriert unter der Struktureinheit platzieren zu können, kann
 \begin{lstlisting}
 \setkomavar{fromlogo}{\centering \TypesetSecondLogo{\includegraphics{example-image-a}} }
@@ -822,10 +845,10 @@ Ein fertiges Beispiel für einen Brief wird bereitgestellt.
 }
 \chapter{Präsentationen im Stil der TU Dresden}
 
-Zum Zeitpunkt des Schreibens wird eine \texttt{beamer}~\cite{ctan-beamer} Präsentationsvorlage
+Zum Zeitpunkt des Schreibens wird eine |beamer|~\cite{ctan-beamer} Präsentationsvorlage
 bereitgestellt, welche jedoch die vorangegangenen Konfigurationen nicht teilt.
 Zum Beispiel ist das Einstellen der Optionen herkömmlich über \emph{gewöhnliche Klassenoptionen}
-gelöst, und nicht über \lstinline|\TUDCDsetup|. An einer Aktualisierung wird gearbeitet.
+gelöst, und nicht über |\TUDCDsetup|. An einer Aktualisierung wird gearbeitet.
 
 Dies liegt unter anderem daran, dass diese Klasse parallel zu den anderen Klassen entstanden ist,
 und eine Überarbeitung noch geplant ist.
@@ -840,15 +863,15 @@ eingestellt werden.
 
 \subsection{Zusätzliche Möglichkeiten}
 
-Die Beamerklasse definiert das zusätzliche Makro \lstinline|\secondlogos|, welches das Einbinden zusätzlicher
+Die Beamerklasse definiert das zusätzliche Makro |\secondlogos|, welches das Einbinden zusätzlicher
 Zweitlogos ermöglicht.
 \begin{lstlisting}
 \secondlogos{Dateipfad1,Dateipfad2,Dateipfad3,...}
 \end{lstlisting}
-Da \lstinline|\secondlogos| eine kommaseparierte Liste an Einträgen erwartet, können die Dateipfade keine Kommata enthalten.
+Da |\secondlogos| eine kommaseparierte Liste an Einträgen erwartet, können die Dateipfade keine Kommata enthalten.
 Die Logos werden von Links nach Rechts rechtsbündig in den dafür vorgesehenen Bereich platziert.
 
-Die Titelfolie, welche mit \lstinline|\maketitle| gesetzt wird, kann mittels der verschiedenen Einstellungen über
+Die Titelfolie, welche mit |\maketitle| gesetzt wird, kann mittels der verschiedenen Einstellungen über
 die allgemeine Farbauswahl beeinflusst werden.
 \begin{lstlisting}
 \TUDCDsetup{
@@ -862,8 +885,8 @@ die allgemeine Farbauswahl beeinflusst werden.
 }
 \end{lstlisting}
 
-Die Fußzeilen der Folien können über die Schlüssel \lstinline|beamer/footline| bzw.\@ \lstinline|beamer/title-footline|
-konfiguriert werden. Es wird dabei eine kommaseparierte Liste von Feldern erwartet, welche durch ein \lstinline|\textbullet|
+Die Fußzeilen der Folien können über die Schlüssel |beamer/footline| bzw.\@ |beamer/title-footline|
+konfiguriert werden. Es wird dabei eine kommaseparierte Liste von Feldern erwartet, welche durch ein |\textbullet|
 voneinander getrennt werden.
 \begin{lstlisting}
 \TUDCDsetup{
